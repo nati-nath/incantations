@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-26T13:51:01",
+ "run_at": "2026-12-26T14:25:55",
  "url": "http://localhost:8931/",
  "passed": 62,
  "total": 62,
@@ -102,7 +102,7 @@
   {
    "check": "pose picture is the largest thing on the player screen (Spring: about 23 % of the screen)",
    "pass": true,
-   "detail": "39% of the screen"
+   "detail": "35% of the screen"
   },
   {
    "check": "timer counts down once a second",
@@ -117,7 +117,7 @@
   {
    "check": "ring round the picture fills as the move runs (half way = about half full)",
    "pass": true,
-   "detail": "3 % after 1 s, 51 % at half way"
+   "detail": "3 % after 1 s, 50 % at half way"
   },
   {
    "check": "3-2-1 warning beeps at 3, 2 and 1 seconds left",
@@ -167,7 +167,7 @@
   {
    "check": "switch-sides chime at halfway, then a 5 s switch pause",
    "pass": true,
-   "detail": "switch chime at [29.8, 29.8] s, hold 30 s"
+   "detail": "switch chime at [29.9, 29.9] s, hold 30 s"
   },
   {
    "check": "right side after the switch pause",
@@ -192,12 +192,12 @@
   {
    "check": "whole routine runs by itself to the finish screen",
    "pass": true,
-   "detail": "planned 520 s, took 520.001 s"
+   "detail": "planned 520 s, took 521.001 s"
   },
   {
    "check": "routine length matches the plan to within 2 s",
    "pass": true,
-   "detail": "planned 520 s, took 520.001 s"
+   "detail": "planned 520 s, took 521.001 s"
   },
   {
    "check": "finished routine is in the history (stretching, today)",

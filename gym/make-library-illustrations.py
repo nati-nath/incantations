@@ -26,6 +26,10 @@ _spec.loader.exec_module(base)
 
 W, H, SCALE, GOLD, PROP = base.W, base.H, base.SCALE, base.GOLD, base.PROP
 TRUNK, NECK_HEAD, THIGH, SHIN, ARM = 270, 80, 160, 137, 190
+# make-people.py draws every pose with an adult's shorter body (A_TRUNK) and brings the head in
+# (A_NECK). Poses written with these lengths (tl=A_TRUNK, nl=A_NECK) are drawn exactly as written,
+# which is what a pose needs when its hands must land on a wall, a chair or the floor.
+A_TRUNK, A_NECK = 196, 64
 
 
 def v(angle, length):
@@ -51,10 +55,11 @@ def finish(p, hands, elbows, tips, toes):
 
 
 def side(pelvis, trunk=-90, arms=(170, 175), thighs=(90, 92), shins=(90, 92), alen=(ARM, ARM), tilt=0, curve=0,
-         hands=None, elbows=None, knees=None, feet=None, tips=None, toes=None, nose=None):
-    """Side-on, facing left. 'l' is the near limb, 'r' the far one (drawn just behind)."""
-    neck = add(pelvis, v(trunk, TRUNK))
-    p = dict(pelvis=pelvis, neck=neck, head=add(neck, v(trunk + tilt, NECK_HEAD)),
+         hands=None, elbows=None, knees=None, feet=None, tips=None, toes=None, nose=None, tl=TRUNK, nl=NECK_HEAD):
+    """Side-on, facing left. 'l' is the near limb, 'r' the far one (drawn just behind).
+    tilt turns the head: + tips it back to look up, - drops the chin."""
+    neck = add(pelvis, v(trunk, tl))
+    p = dict(pelvis=pelvis, neck=neck, head=add(neck, v(trunk + tilt, nl)),
              mid=add(mid(neck, pelvis), v(trunk + 90, curve)),  # + curve rounds the back up, - arches it
              l_shoulder=neck, r_shoulder=add(neck, (0.01, 0)))
     for i, s in enumerate('lr'):
@@ -67,11 +72,12 @@ def side(pelvis, trunk=-90, arms=(170, 175), thighs=(90, 92), shins=(90, 92), al
 
 
 def front(pelvis, trunk=-90, arms=(98, 82), thighs=(106, 74), shins=(96, 84), alen=(ARM, ARM), sw=64, tilt=0,
-          twist=0.0, shrug=0.0, turn=None, hands=None, elbows=None, knees=None, feet=None, tips=None, toes=None):
+          twist=0.0, shrug=0.0, turn=None, hands=None, elbows=None, knees=None, feet=None, tips=None, toes=None,
+          tl=TRUNK, nl=NECK_HEAD):
     """Facing you. 'l' is on the left of the picture. twist (-1..1) turns the shoulders; turn (-1..1) the head."""
-    neck = add(pelvis, v(trunk, TRUNK))
+    neck = add(pelvis, v(trunk, tl))
     width = sw * (1 - 0.45 * abs(twist))
-    p = dict(pelvis=pelvis, neck=neck, head=add(add(neck, v(trunk + tilt, NECK_HEAD)), (twist * 0.015, 0)),
+    p = dict(pelvis=pelvis, neck=neck, head=add(add(neck, v(trunk + tilt, nl)), (twist * 0.015, 0)),
              mid=mid(neck, pelvis),
              l_shoulder=add(add(neck, v(trunk - 90, width)), (twist * 0.02, 0.01 + shrug)),
              r_shoulder=add(add(neck, v(trunk + 90, width)), (twist * 0.02, 0.01 + shrug)))
@@ -178,7 +184,9 @@ def seat_f(**k):
 
 
 def seat_s(px=0.62, **k):
-    """Seated side-on: thighs forward, shins down, feet on the floor."""
+    """Seated side-on: thighs forward, shins down, feet on the floor, hands resting on the thighs."""
+    if 'arms' not in k and 'hands' not in k:
+        k['hands'] = {'l': (px - 0.10, 0.745), 'r': (px - 0.09, 0.745)}
     k = {'thighs': (180, 182), 'shins': (90, 92), 'arms': (115, 118), 'alen': (160, 160), **k}
     return side((px, 0.78), **k)
 
@@ -187,7 +195,7 @@ def seat_s(px=0.62, **k):
 QUAD = dict(neck=(0.30, 0.70), pelvis=(0.66, 0.72))
 
 
-def all_fours(curve=0, tilt=60, pelvis=(0.66, 0.72), neck=(0.30, 0.70), hands=None, **k):
+def all_fours(curve=0, tilt=20, pelvis=(0.66, 0.72), neck=(0.30, 0.70), hands=None, **k):
     trunk = math.degrees(math.atan2((neck[1] - pelvis[1]) * H, (neck[0] - pelvis[0]) * W))
     p = side(pelvis, trunk=trunk, tilt=tilt - trunk - 180 if False else 0, curve=curve,
              knees={'l': (pelvis[0] - 0.01, 0.955), 'r': (pelvis[0], 0.955)},
@@ -196,14 +204,14 @@ def all_fours(curve=0, tilt=60, pelvis=(0.66, 0.72), neck=(0.30, 0.70), hands=No
     p['neck'] = neck
     p['l_shoulder'], p['r_shoulder'] = neck, add(neck, (0.01, 0))
     p['mid'] = add(mid(neck, pelvis), v(trunk + 90, curve))
-    p['head'] = add(neck, v(180 + tilt, NECK_HEAD))   # tilt: + looks down, - looks up
+    p['head'] = add(neck, v(180 - tilt, NECK_HEAD))   # tilt: + looks down, - looks up
     return finish(p, None, None, None, None) if not hands else finish(p, hands, None, None, None)
 
 
 def lying(head=(0.12, 0.895), neck=(0.24, 0.90), pelvis=(0.56, 0.93), **k):
     """On the back, side-on, head on the left."""
     p = dict(head=head, neck=neck, pelvis=pelvis, mid=mid(neck, pelvis), l_shoulder=neck, r_shoulder=add(neck, (0.01, 0)))
-    p['l_hand'], p['r_hand'] = k.pop('hands', ((0.44, 0.955), (0.46, 0.955)))
+    p['l_hand'], p['r_hand'] = k.pop('hands', ((0.52, 0.955), (0.53, 0.955)))
     p['l_knee'], p['r_knee'] = k.pop('knees', ((0.72, 0.78), (0.74, 0.78)))
     p['l_foot'], p['r_foot'] = k.pop('feet', ((0.80, 0.955), (0.82, 0.955)))
     for key, val in k.items():
@@ -225,7 +233,14 @@ N0 = seat_f(turn=0)
 add_ex('neck-rotation', [N0, seat_f(turn=1, twist=0.0), N0, seat_f(turn=-1)], loop=True, move=1.0, hold=0.8, props=CHAIR_FRONT)
 add_ex('neck-side-tilt', [seat_f(turn=0, arms=(96, 80), alen=(170, 175)), seat_f(turn=0, tilt=-42, arms=(96, 80), alen=(170, 182))],
        move=1.4, hold=1.0, props=CHAIR_FRONT)
-add_ex('chin-tuck', [seat_s(tilt=-38, nose=180), seat_s(tilt=8, nose=180)], move=0.9, hold=0.7, props=chair_side(0.62))
+def _chin(dx):
+    p = seat_s()
+    p['head'] = add(p['neck'], (dx, -0.085))
+    p['crown'] = add(p['head'], (0.0, -0.06))
+    return p
+
+
+add_ex('chin-tuck', [_chin(-0.05), _chin(0.012)], move=0.9, hold=0.7, props=chair_side(0.62))
 add_ex('upper-trap-stretch', [seat_f(turn=0, arms=(96, 84), alen=(170, 182)),
                               seat_f(turn=-0.3, trunk=-96, tilt=-30, arms=(96, 86), alen=(170, 200))],
        move=1.4, hold=1.0, props=CHAIR_FRONT)
@@ -238,9 +253,12 @@ add_ex('levator-scapulae-stretch', [_lv_a, _lv_b], move=1.4, hold=1.0, props=CHA
 
 # SHOULDERS
 add_ex('shoulder-rolls', [STAND_F(shrug=-0.045), STAND_F(shrug=0.0, sw=72), STAND_F(shrug=0.02, sw=60)], loop=True, move=0.6, hold=0.15)
-_cb = lambda reach: STAND_F(hands={'r': (0.62 - reach, 0.28), 'l': (0.50 - reach * 0.3, 0.30)},
-                           elbows={'l': (0.40, 0.36), 'r': (0.44 - reach * 0.5, 0.28)})
-add_ex('cross-body-shoulder-stretch', [_cb(0.20), _cb(0.30)], move=1.2, hold=1.0)
+def _cb(hand_x, hand_y):
+    p = STAND_F(hands={'l': (hand_x, hand_y), 'r': (0.53, 0.27)}, elbows={'r': (0.64, 0.36)})
+    return p
+
+
+add_ex('cross-body-shoulder-stretch', [_cb(0.64, 0.31), _cb(0.70, 0.27)], move=1.2, hold=1.0)
 add_ex('overhead-triceps-stretch', [
     STAND_F(hands={'r': (0.64, -0.03)}, elbows={'r': (0.62, 0.10)}),
     STAND_F(hands={'r': (0.53, 0.13), 'l': (0.62, 0.01)}, elbows={'r': (0.64, 0.00), 'l': (0.46, 0.06)}),
@@ -248,12 +266,13 @@ add_ex('overhead-triceps-stretch', [
 add_ex('wall-angels', [
     STAND_F(arms=(100, 80)),
     STAND_F(hands={'l': (0.18, 0.12), 'r': (0.82, 0.12)}, elbows={'l': (0.22, 0.25), 'r': (0.78, 0.25)}),
-    STAND_F(hands={'l': (0.30, -0.03), 'r': (0.70, -0.03)}, elbows={'l': (0.27, 0.09), 'r': (0.73, 0.09)}),
+    STAND_F(hands={'l': (0.30, -0.03), 'r': (0.70, -0.03)}, elbows={'l': (0.31, 0.10), 'r': (0.69, 0.10)}),
 ], move=1.0, hold=0.4, props=[(0.14, 0.02, 0.86, 0.97)])
+_tl_h = {'l': (0.30, 0.565), 'r': (0.31, 0.565)}
 add_ex('table-lat-stretch', [
-    side((0.66, 0.57), arms=(140, 142), hands={'l': (0.42, 0.42), 'r': (0.43, 0.42)}),
-    side((0.84, 0.52), trunk=176, tilt=0, thighs=(95, 97), shins=(88, 90), hands={'l': (0.20, 0.44), 'r': (0.21, 0.44)}),
-], move=1.5, hold=1.0, props=table(0.04, 0.46, 0.45))
+    side((0.62, 0.565), trunk=-125, tilt=10, hands=_tl_h, tl=A_TRUNK, nl=A_NECK),
+    side((0.90, 0.565), trunk=-178, tilt=8, hands=_tl_h, tl=A_TRUNK, nl=A_NECK),
+], move=1.5, hold=1.0, props=table(0.02, 0.34, 0.585))
 
 # UPPER BACK
 _crossed = lambda p: finish(p, {'l': add(p['r_shoulder'], (-0.02, 0.10)), 'r': add(p['l_shoulder'], (0.02, 0.11))},
@@ -264,41 +283,53 @@ add_ex('thread-the-needle', [
     all_fours(hands={'l': (0.33, 0.40), 'r': (0.31, 0.955)}, tilt=-10),
     all_fours(neck=(0.36, 0.86), hands={'l': (0.64, 0.93), 'r': (0.31, 0.955)}, tilt=-15),
 ], move=1.5, hold=1.0)
-_sl_a = dict(head=(0.14, 0.52), neck=(0.26, 0.54), mid=(0.44, 0.55), pelvis=(0.62, 0.56), l_shoulder=(0.26, 0.54), r_shoulder=(0.27, 0.55),
-             l_hand=(0.30, 0.25), r_hand=(0.32, 0.26), l_knee=(0.66, 0.34), r_knee=(0.68, 0.35), l_foot=(0.86, 0.36), r_foot=(0.88, 0.37))
+# Seen from above, head on the left: the front of the body faces down the picture.
+# In the second pose the top arm has opened right over to the floor behind and the face turns up.
+_sl_a = dict(head=(0.12, 0.50), neck=(0.22, 0.50), mid=(0.37, 0.505), pelvis=(0.52, 0.51), l_shoulder=(0.22, 0.50), r_shoulder=(0.23, 0.50),
+             l_hand=(0.30, 0.735), r_hand=(0.31, 0.745), l_knee=(0.46, 0.70), r_knee=(0.47, 0.71), l_foot=(0.67, 0.76), r_foot=(0.68, 0.77),
+             face_cam=(0.0, 0.0))
 _sl_a = finish(_sl_a, None, None, None, None)
-_sl_b = finish(with_(_sl_a, l_hand=(0.27, 0.84)), None, None, None, None)
-add_ex('side-lying-rotation', [_sl_a, _sl_b], move=1.6, hold=1.0, ground=False)
+_sl_b = finish(with_(_sl_a, l_hand=(0.26, 0.255), face_cam=(1.0, 0.0)), None, None, None, None)
+add_ex('side-lying-rotation', [_sl_a, _sl_b], move=1.6, hold=1.0, ground=False,
+       props=[(0.0, 0.22, 1.0, 0.82, 'mat'), (0.03, 0.43, 0.19, 0.58, 'pillow')])
 _te_a = seat_s(elbows={'l': (0.50, 0.30), 'r': (0.51, 0.31)}, hands={'l': (0.64, 0.30), 'r': (0.65, 0.30)})
 _te_b = seat_s(trunk=-72, tilt=22, curve=-14)
 _te_b = finish(_te_b, {'l': add(_te_b['head'], (0.06, 0.0)), 'r': add(_te_b['head'], (0.065, 0.0))},
                {'l': add(_te_b['neck'], (-0.04, -0.16)), 'r': add(_te_b['neck'], (-0.03, -0.16))}, None, None)
 add_ex('thoracic-extension-chair', [_te_a, _te_b], move=1.4, hold=1.0, props=chair_side(0.62))
 add_ex('supported-cat-cow', [
-    side((0.64, 0.57), trunk=-140, tilt=55, curve=26, arms=(100, 102), hands={'l': (0.30, 0.60), 'r': (0.31, 0.60)}),
-    side((0.64, 0.57), trunk=-148, tilt=-25, curve=-20, arms=(100, 102), hands={'l': (0.30, 0.60), 'r': (0.31, 0.60)}),
-], move=1.3, hold=0.8, props=table(0.06, 0.40, 0.61))
+    side((0.66, 0.57), trunk=-140, tilt=-55, curve=24, hands={'l': (0.30, 0.64), 'r': (0.31, 0.64)}, tl=A_TRUNK, nl=A_NECK),
+    side((0.66, 0.57), trunk=-146, tilt=30, curve=-18, hands={'l': (0.30, 0.64), 'r': (0.31, 0.64)}, tl=A_TRUNK, nl=A_NECK),
+], move=1.3, hold=0.8, props=table(0.02, 0.34, 0.66))
 
 # CHEST
-add_ex('seated-chest-stretch', [seat_s(arms=(95, 97), alen=(150, 150)), seat_s(trunk=-96, curve=-12, tilt=-6, arms=(55, 58), alen=(185, 185))],
+add_ex('seated-chest-stretch', [seat_s(px=0.56), seat_s(px=0.56, trunk=-92, curve=-12, tilt=8, arms=(20, 24), alen=(188, 188))],
        move=1.2, hold=1.0, props=chair_side(0.62))
-_dw = lambda p: finish(p, {'l': (0.30, 0.08), 'r': (0.31, 0.08)}, {'l': (0.32, 0.22), 'r': (0.33, 0.22)}, None, None)
+# Seen from the side: the door frame is the thin upright, the forearms rest up its face with the
+# elbows at shoulder height, and the body leans forward through the doorway.
+_dw = lambda p: finish(p, {'l': (0.45, 0.19), 'r': (0.46, 0.19)}, {'l': (0.45, 0.315), 'r': (0.46, 0.315)}, None, None)
 add_ex('doorway-chest-stretch', [
-    _dw(side((0.50, 0.57))),
-    _dw(side((0.48, 0.57), trunk=-104, thighs=(105, 60), shins=(80, 80))),
-], move=1.3, hold=1.0, props=wall(0.30))
+    _dw(side((0.52, 0.57), tl=A_TRUNK, nl=A_NECK)),
+    _dw(side((0.42, 0.575), trunk=-102, tilt=4, tl=A_TRUNK, nl=A_NECK, knees={'l': (0.33, 0.76), 'r': (0.50, 0.77)},
+             feet={'l': (0.32, 0.955), 'r': (0.56, 0.955)})),
+], move=1.3, hold=1.0, props=[(0.405, 0.0, 0.43, 0.97, 'post')])
+# Facing you, the wall on the right seen edge on: palm flat on it just below shoulder height with
+# the fingers up and the arm straight, then the body and head turn away from the wall.
+_wc_h = {'r': (0.905, 0.33)}
+_wc_t = {'r': (0.905, 0.25)}
 add_ex('wall-chest-stretch', [
-    STAND_F(turn=0, hands={'r': (0.88, 0.25)}),
-    STAND_F(turn=-1, twist=-0.8, hands={'r': (0.88, 0.25)}),
-], move=1.4, hold=1.0, props=wall(0.90))
-add_ex('clasped-hands-chest-opener', [STAND_S(arms=(92, 94)), STAND_S(arms=(62, 64), curve=-12, tilt=-8, alen=(195, 195))], move=1.2, hold=1.0)
+    STAND_F(turn=0, hands=_wc_h, tips=_wc_t, arms=(98, 84), tl=A_TRUNK, nl=A_NECK),
+    front((0.535, 0.57), turn=-1, twist=-0.7, hands=_wc_h, tips=_wc_t, arms=(100, 84), tl=A_TRUNK, nl=A_NECK,
+          knees={'l': (0.45, 0.772), 'r': (0.59, 0.772)}, feet={'l': (0.409, 0.951), 'r': (0.591, 0.951)}, toes={'l': (0.37, 0.958)}),
+], move=1.4, hold=1.0, props=wall(0.94))
+add_ex('clasped-hands-chest-opener', [STAND_S(arms=(80, 82)), STAND_S(arms=(60, 62), curve=-12, tilt=6, alen=(190, 190))], move=1.2, hold=1.0)
 
 # LOWER BACK
 add_ex('cat-cow', [all_fours(curve=40, tilt=70), all_fours(curve=-30, tilt=-30)], move=1.4, hold=0.6)
 add_ex('childs-pose', [
     all_fours(),
-    finish(dict(head=(0.28, 0.91), neck=(0.40, 0.87), mid=(0.58, 0.83), pelvis=(0.76, 0.85), l_shoulder=(0.40, 0.87), r_shoulder=(0.41, 0.87),
-                l_hand=(0.12, 0.955), r_hand=(0.13, 0.955), l_knee=(0.52, 0.955), r_knee=(0.53, 0.955), l_foot=(0.84, 0.955), r_foot=(0.85, 0.955)),
+    finish(dict(head=(0.33, 0.905), neck=(0.43, 0.88), mid=(0.58, 0.835), pelvis=(0.73, 0.86), l_shoulder=(0.43, 0.88), r_shoulder=(0.44, 0.88),
+                l_hand=(0.14, 0.955), r_hand=(0.15, 0.955), l_knee=(0.51, 0.955), r_knee=(0.52, 0.955), l_foot=(0.72, 0.955), r_foot=(0.73, 0.955)),
            None, None, None, None),
 ], move=1.8, hold=1.2)
 _kr = dict(head=(0.5, 0.10), neck=(0.5, 0.21), mid=(0.5, 0.38), pelvis=(0.5, 0.55), l_shoulder=(0.42, 0.22), r_shoulder=(0.58, 0.22),
@@ -306,29 +337,30 @@ _kr = dict(head=(0.5, 0.10), neck=(0.5, 0.21), mid=(0.5, 0.38), pelvis=(0.5, 0.5
 _kr = finish(_kr, None, None, None, None)
 _kr_r = finish(with_(_kr, l_knee=(0.68, 0.64), r_knee=(0.74, 0.68), l_foot=(0.60, 0.84), r_foot=(0.66, 0.86)), None, None, None, None)
 _kr_l = finish(with_(_kr, l_knee=(0.26, 0.68), r_knee=(0.32, 0.64), l_foot=(0.34, 0.86), r_foot=(0.40, 0.84)), None, None, None, None)
-add_ex('knee-rolls', [_kr, _kr_r, _kr, _kr_l], loop=True, move=1.2, hold=0.6, ground=False)
+add_ex('knee-rolls', [_kr, _kr_r, _kr, _kr_l], loop=True, move=1.2, hold=0.6, ground=False, props=[(0.30, 0.02, 0.70, 0.96, 'mat')])
 add_ex('knee-to-chest', [
     lying(),
-    lying(knees=((0.44, 0.68), (0.74, 0.78)), feet=((0.54, 0.74), (0.82, 0.955)), hands=((0.44, 0.70), (0.45, 0.71))),
+    lying(knees=((0.44, 0.75), (0.72, 0.78)), feet=((0.63, 0.79), (0.80, 0.955)), hands=((0.46, 0.77), (0.47, 0.775))),
 ], move=1.4, hold=1.0)
 add_ex('pelvic-tilt', [lying(mid=(0.40, 0.925)), lying(mid=(0.40, 0.885))], move=1.0, hold=0.6)
+_sx_legs = dict(l_knee=(0.80, 0.94), r_knee=(0.80, 0.94), l_foot=(1.01, 0.95), r_foot=(1.01, 0.95))
 add_ex('sphinx', [
-    finish(dict(head=(0.12, 0.90), neck=(0.25, 0.915), mid=(0.40, 0.92), pelvis=(0.55, 0.925), l_shoulder=(0.25, 0.915), r_shoulder=(0.26, 0.915),
-                l_hand=(0.10, 0.955), r_hand=(0.11, 0.955), l_knee=(0.75, 0.94), r_knee=(0.75, 0.94), l_foot=(0.94, 0.95), r_foot=(0.94, 0.95)),
-           None, {'l': (0.18, 0.955), 'r': (0.19, 0.955)}, None, None),
-    finish(dict(head=(0.17, 0.66), neck=(0.27, 0.73), mid=(0.42, 0.86), pelvis=(0.55, 0.92), l_shoulder=(0.27, 0.73), r_shoulder=(0.28, 0.73),
-                l_hand=(0.10, 0.955), r_hand=(0.11, 0.955), l_knee=(0.75, 0.94), r_knee=(0.75, 0.94), l_foot=(0.94, 0.95), r_foot=(0.94, 0.95)),
+    finish(dict(head=(0.16, 0.90), neck=(0.26, 0.915), mid=(0.41, 0.92), pelvis=(0.56, 0.925), l_shoulder=(0.26, 0.915), r_shoulder=(0.27, 0.915),
+                l_hand=(0.04, 0.955), r_hand=(0.05, 0.955), **_sx_legs),
+           None, {'l': (0.17, 0.955), 'r': (0.18, 0.955)}, None, None),
+    finish(dict(head=(0.19, 0.75), neck=(0.27, 0.815), mid=(0.42, 0.885), pelvis=(0.56, 0.925), l_shoulder=(0.27, 0.815), r_shoulder=(0.28, 0.815),
+                l_hand=(0.12, 0.955), r_hand=(0.13, 0.955), **_sx_legs),
            None, {'l': (0.27, 0.955), 'r': (0.28, 0.955)}, None, None),
 ], move=1.4, hold=1.0)
 
 # HIPS
 add_ex('figure-four-lying', [
-    lying(knees=((0.64, 0.70), (0.72, 0.78)), feet=((0.72, 0.78), (0.80, 0.955))),
-    lying(knees=((0.52, 0.66), (0.58, 0.70)), feet=((0.58, 0.70), (0.70, 0.62)), hands=((0.56, 0.72), (0.57, 0.72))),
+    lying(knees=((0.64, 0.745), (0.72, 0.78)), feet=((0.715, 0.775), (0.80, 0.955))),
+    lying(knees=((0.60, 0.73), (0.48, 0.73)), feet=((0.50, 0.735), (0.69, 0.71)), hands=((0.52, 0.80), (0.53, 0.80))),
 ], move=1.5, hold=1.0)
 add_ex('seated-figure-four', [
-    seat_s(knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.44, 0.72), 'r': (0.45, 0.74)}),
-    seat_s(trunk=-128, tilt=10, knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.42, 0.70), 'r': (0.43, 0.72)}),
+    seat_s(knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.46, 0.70), 'r': (0.48, 0.72)}),
+    seat_s(trunk=-128, tilt=-10, knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.37, 0.745), 'r': (0.38, 0.755)}),
 ], move=1.5, hold=1.0, props=chair_side(0.62))
 _9a = front((0.5, 0.90), arms=(100, 80), alen=(160, 160), knees={'l': (0.30, 0.93), 'r': (0.70, 0.93)}, feet={'l': (0.24, 0.80), 'r': (0.50, 0.955)})
 _9b = front((0.5, 0.90), trunk=-80, tilt=20, arms=(70, 60), alen=(160, 160), knees={'l': (0.30, 0.93), 'r': (0.70, 0.93)},
@@ -338,7 +370,7 @@ _9b['l_shoulder'], _9b['r_shoulder'] = (0.46, 0.66), (0.64, 0.66)
 _9b = finish(_9b, {'l': (0.52, 0.90), 'r': (0.66, 0.90)}, None, None, None)
 add_ex('hip-90-90', [_9a, _9b], move=1.5, hold=1.0)
 add_ex('butterfly', [
-    front((0.5, 0.88), hands={'l': (0.47, 0.92), 'r': (0.53, 0.92)}, knees={'l': (0.30, 0.78), 'r': (0.70, 0.78)}, feet={'l': (0.48, 0.94), 'r': (0.52, 0.94)}),
+    front((0.5, 0.88), hands={'l': (0.47, 0.92), 'r': (0.53, 0.92)}, knees={'l': (0.32, 0.80), 'r': (0.68, 0.80)}, feet={'l': (0.48, 0.94), 'r': (0.52, 0.94)}),
     front((0.5, 0.88), hands={'l': (0.47, 0.92), 'r': (0.53, 0.92)}, knees={'l': (0.24, 0.90), 'r': (0.76, 0.90)}, feet={'l': (0.48, 0.94), 'r': (0.52, 0.94)}),
 ], move=1.0, hold=0.5)
 
@@ -356,31 +388,35 @@ add_ex('hip-circles', path=hip_circle, seconds=3.0)
 
 # HAMSTRINGS
 add_ex('lying-hamstring-stretch', [
-    lying(knees=((0.66, 0.78), (0.72, 0.78)), feet=((0.82, 0.66), (0.80, 0.955)), hands=((0.62, 0.80), (0.63, 0.80))),
-    lying(knees=((0.60, 0.72), (0.72, 0.78)), feet=((0.66, 0.52), (0.80, 0.955)), hands=((0.59, 0.73), (0.60, 0.74))),
+    lying(knees=((0.52, 0.72), (0.72, 0.78)), feet=((0.72, 0.66), (0.80, 0.955)), hands=((0.535, 0.80), (0.545, 0.80))),
+    lying(knees=((0.535, 0.72), (0.72, 0.78)), feet=((0.52, 0.54), (0.80, 0.955)), hands=((0.545, 0.80), (0.555, 0.80))),
 ], move=1.5, hold=1.0)
 add_ex('seated-hamstring-stretch', [
-    seat_s(px=0.66, thighs=(176, 182), shins=(160, 92), toes={'l': None} if False else None, hands={'l': (0.50, 0.76), 'r': (0.51, 0.76)}),
-    seat_s(px=0.66, trunk=-140, tilt=10, thighs=(176, 182), shins=(160, 92), hands={'l': (0.44, 0.78), 'r': (0.45, 0.78)}),
-], move=1.5, hold=1.0, props=chair_side(0.66))
+    seat_s(px=0.66, thighs=(157, 182), shins=(157, 92), hands={'l': (0.57, 0.765), 'r': (0.58, 0.765)},
+           toes={'l': (0.20, 0.885)}),
+    seat_s(px=0.66, trunk=-140, tilt=-10, thighs=(157, 182), shins=(157, 92), hands={'l': (0.40, 0.84), 'r': (0.41, 0.845)},
+           toes={'l': (0.20, 0.885)}, tl=A_TRUNK, nl=A_NECK),
+], move=1.5, hold=1.0, props=chair_side(0.76))
+_hh = {'l': (0.255, 0.555), 'r': (0.265, 0.555)}
 add_ex('standing-hamstring-hinge', [
-    side((0.62, 0.57), arms=(150, 152), hands={'l': (0.36, 0.40), 'r': (0.37, 0.40)}),
-    side((0.74, 0.55), trunk=-172, tilt=0, thighs=(97, 99), shins=(87, 89), hands={'l': (0.36, 0.40), 'r': (0.37, 0.40)}),
-], move=1.5, hold=1.0, props=[(0.33, 0.40, 0.36, 0.97), (0.33, 0.40, 0.46, 0.43)])
+    side((0.50, 0.565), trunk=-112, tilt=0, hands=_hh, tl=A_TRUNK, nl=A_NECK),
+    side((0.83, 0.565), trunk=-170, tilt=-6, hands=_hh, tl=A_TRUNK, nl=A_NECK),
+], move=1.8, hold=1.0, props=[(0.03, 0.78, 0.27, 0.805), (0.25, 0.575, 0.27, 0.78), (0.04, 0.805, 0.055, 0.97), (0.245, 0.805, 0.26, 0.97)])
 add_ex('standing-forward-bend', [
-    side((0.56, 0.57), arms=(95, 98), hands={'r': (0.68, 0.45)}),
-    side((0.60, 0.57), trunk=130, tilt=-10, curve=18, thighs=(95, 97), shins=(85, 87), arms=(95, 98), hands={'r': (0.72, 0.45)}),
-], move=1.6, hold=1.0, props=[(0.70, 0.45, 0.80, 0.48), (0.77, 0.20, 0.80, 0.97), (0.70, 0.48, 0.72, 0.97)])
+    side((0.53, 0.565), arms=(92, 90), hands={'r': (0.48, 0.49)}, tl=A_TRUNK, nl=A_NECK),
+    side((0.55, 0.575), trunk=-195, tilt=-30, curve=14, arms=(92, 90), hands={'r': (0.48, 0.49)}, tl=A_TRUNK, nl=A_NECK,
+         knees={'l': (0.53, 0.77), 'r': (0.54, 0.77)}, feet={'l': (0.55, 0.955), 'r': (0.56, 0.955)}),
+], move=1.6, hold=1.0, props=chair_side(0.39, seat=0.79))
 
 # QUADS AND HIP FLEXORS
 add_ex('kneeling-hip-flexor-stretch', [
-    side((0.54, 0.76), arms=(115, 118), alen=(150, 150), knees={'l': (0.33, 0.78), 'r': (0.60, 0.955)}, feet={'l': (0.33, 0.955), 'r': (0.80, 0.955)}),
-    side((0.48, 0.79), arms=(115, 118), alen=(150, 150), knees={'l': (0.29, 0.79), 'r': (0.60, 0.955)}, feet={'l': (0.33, 0.955), 'r': (0.80, 0.955)}),
+    side((0.54, 0.76), hands={'l': (0.40, 0.745), 'r': (0.41, 0.75)}, knees={'l': (0.33, 0.78), 'r': (0.60, 0.955)}, feet={'l': (0.33, 0.955), 'r': (0.80, 0.955)}),
+    side((0.48, 0.79), hands={'l': (0.35, 0.755), 'r': (0.36, 0.76)}, knees={'l': (0.29, 0.79), 'r': (0.60, 0.955)}, feet={'l': (0.33, 0.955), 'r': (0.80, 0.955)}),
 ], move=1.5, hold=1.0)
 add_ex('standing-quad-stretch', [
     side((0.54, 0.57), arms=(180, 95), alen=(200, 190), hands={'l': (0.24, 0.26)}),
-    side((0.54, 0.57), knees={'r': (0.55, 0.78)}, feet={'l': (0.52, 0.955), 'r': (0.70, 0.62)}, thighs=(88, 90),
-         hands={'l': (0.24, 0.26), 'r': (0.69, 0.60)}),
+    side((0.54, 0.57), knees={'r': (0.56, 0.76)}, feet={'l': (0.52, 0.955), 'r': (0.62, 0.585)}, thighs=(88, 90),
+         hands={'l': (0.24, 0.26), 'r': (0.62, 0.575)}),
 ], move=1.4, hold=1.0, props=wall(0.22))
 _slq = dict(head=(0.12, 0.86), neck=(0.24, 0.89), mid=(0.40, 0.905), pelvis=(0.56, 0.915), l_shoulder=(0.24, 0.89), r_shoulder=(0.25, 0.89),
             l_hand=(0.10, 0.955), r_hand=(0.40, 0.90), l_knee=(0.76, 0.935), r_knee=(0.76, 0.925), l_foot=(0.95, 0.95), r_foot=(0.95, 0.94))
@@ -418,14 +454,17 @@ def ankle_circle(t):
 add_ex('ankle-circles', path=ankle_circle, seconds=2.4, props=chair_side(0.62))
 
 # WRISTS
-_wr = lambda tip, other: STAND_S(arms=(180, 120), alen=(190, 150), tips={'l': tip}, hands={'r': other},
-                                 elbows={'r': (0.44, 0.33)})
-add_ex('wrist-flexor-stretch', [_wr(add((0.203, 0.215), v(180, 50)), (0.34, 0.30)), _wr(add((0.203, 0.215), v(95, 50)), (0.21, 0.26))],
+_wr = lambda tip, other, el=None: STAND_S(arms=(180, 120), alen=(190, 150), tips={'l': tip}, hands={'r': other},
+                                         elbows={'r': el} if el else None)
+add_ex('wrist-flexor-stretch', [_wr(add((0.203, 0.215), v(180, 50)), (0.34, 0.30), (0.47, 0.34)), _wr(add((0.203, 0.215), v(95, 50)), (0.21, 0.26))],
        move=1.2, hold=1.0)
-add_ex('wrist-extensor-stretch', [_wr(add((0.203, 0.215), v(180, 50)), (0.34, 0.30)), _wr(add((0.203, 0.215), v(80, 50)), (0.20, 0.23))],
+add_ex('wrist-extensor-stretch', [_wr(add((0.203, 0.215), v(180, 50)), (0.34, 0.30), (0.47, 0.34)), _wr(add((0.203, 0.215), v(80, 50)), (0.20, 0.23))],
        move=1.2, hold=1.0)
-_wb = lambda ang: STAND_S(hands={'l': (0.30, 0.42)}, elbows={'l': (0.49, 0.42)}, tips={'l': add((0.30, 0.42), v(ang, 50))})
-add_ex('wrist-bends', [_wb(140), _wb(-140)], move=0.8, hold=0.4)
+# both forearms rest on a table, elbows bent at a right angle; the hands bend down, then up
+_wb_h = {'l': (0.355, 0.44), 'r': (0.365, 0.44)}
+_wb = lambda ang: STAND_S(hands=_wb_h, elbows={'l': (0.50, 0.44), 'r': (0.51, 0.44)}, tl=A_TRUNK, nl=A_NECK,
+                          tips={'l': add(_wb_h['l'], v(ang, 50)), 'r': add(_wb_h['r'], v(ang, 50))})
+add_ex('wrist-bends', [_wb(130), _wb(-130)], move=0.8, hold=0.4, props=table(0.02, 0.47, 0.46))
 
 
 def hand_art(curl):
@@ -451,37 +490,44 @@ def hand_art(curl):
 
 
 LIB['tendon-glides'] = dict(frames=[(hand_art(0), 900), (hand_art(1), 900)], ground=False)
+# arm straight out at shoulder height, palm flat on the wall with the fingers pointing down
 add_ex('wall-palm-stretch', [
-    STAND_S(arms=(95, 92), alen=(180, 180)),
-    STAND_S(arms=(130, 92), hands={'l': (0.24, 0.42)}, tips={'l': (0.24, 0.50)}),
-], move=1.2, hold=1.0, props=wall(0.22))
+    STAND_S(arms=(95, 92), tl=A_TRUNK, nl=A_NECK),
+    STAND_S(arms=(180, 92), hands={'l': (0.205, 0.325)}, tips={'l': (0.205, 0.40)}, tl=A_TRUNK, nl=A_NECK),
+], move=1.2, hold=1.0, props=wall(0.172))
 
 # FULL BODY
-_lunge = dict(knees={'l': (0.36, 0.78), 'r': (0.70, 0.86)}, feet={'l': (0.30, 0.955), 'r': (0.88, 0.955)})
-_wg_a = side((0.54, 0.70), trunk=-160, tilt=40, hands={'l': (0.24, 0.955), 'r': (0.25, 0.955)}, **_lunge)
-_wg_b = side((0.54, 0.72), trunk=-168, tilt=40, hands={'l': (0.28, 0.80), 'r': (0.20, 0.955)}, elbows={'l': (0.30, 0.86)}, **_lunge)
-_wg_c = side((0.54, 0.70), trunk=-160, tilt=10, hands={'l': (0.30, 0.20), 'r': (0.20, 0.955)}, **_lunge)
+_lunge = dict(knees={'l': (0.33, 0.775), 'r': (0.806, 0.879)}, feet={'l': (0.30, 0.955), 'r': (1.0, 0.955)}, tl=A_TRUNK, nl=A_NECK)
+_wg_a = side((0.58, 0.79), trunk=-160.6, tilt=-20, hands={'l': (0.29, 0.955), 'r': (0.30, 0.955)}, **_lunge)
+_wg_b = side((0.58, 0.80), trunk=-175, tilt=-10, hands={'l': (0.18, 0.92), 'r': (0.27, 0.955)}, elbows={'l': (0.31, 0.89)}, **_lunge)
+_wg_c = side((0.58, 0.79), trunk=-160.6, tilt=25, hands={'l': (0.30, 0.455), 'r': (0.30, 0.955)}, **_lunge)
 add_ex('worlds-greatest-stretch', [_wg_a, _wg_b, _wg_a, _wg_c], loop=True, move=1.0, hold=0.7)
 add_ex('downward-dog', [
     all_fours(),
-    finish(dict(head=(0.27, 0.80), neck=(0.34, 0.72), mid=(0.45, 0.58), pelvis=(0.56, 0.44), l_shoulder=(0.34, 0.72), r_shoulder=(0.35, 0.72),
-                l_hand=(0.20, 0.955), r_hand=(0.21, 0.955), l_knee=(0.70, 0.70), r_knee=(0.71, 0.70), l_foot=(0.84, 0.955), r_foot=(0.85, 0.955)),
+    finish(dict(head=(0.50, 0.848), neck=(0.576, 0.793), mid=(0.693, 0.71), pelvis=(0.809, 0.626), l_shoulder=(0.576, 0.793), r_shoulder=(0.586, 0.793),
+                l_hand=(0.35, 0.955), r_hand=(0.36, 0.955), l_knee=(0.944, 0.804), r_knee=(0.954, 0.804), l_foot=(1.059, 0.955), r_foot=(1.069, 0.955)),
            None, None, None, None),
 ], move=1.6, hold=1.0)
-_iw_a = finish(dict(head=(0.40, 0.84), neck=(0.44, 0.74), mid=(0.48, 0.60), pelvis=(0.54, 0.50), l_shoulder=(0.44, 0.74), r_shoulder=(0.45, 0.74),
-                    l_hand=(0.40, 0.955), r_hand=(0.41, 0.955), l_knee=(0.56, 0.73), r_knee=(0.57, 0.73), l_foot=(0.58, 0.955), r_foot=(0.59, 0.955)),
+# forward fold with the hands on the floor ahead, walk out to a plank, hips up, walk the feet in
+_iw_a = finish(dict(head=(0.354, 0.859), neck=(0.404, 0.786), mid=(0.50, 0.66), pelvis=(0.58, 0.575), l_shoulder=(0.404, 0.786), r_shoulder=(0.414, 0.786),
+                    l_hand=(0.22, 0.955), r_hand=(0.23, 0.955), l_knee=(0.565, 0.765), r_knee=(0.575, 0.765), l_foot=(0.58, 0.955), r_foot=(0.59, 0.955)),
                None, None, None, None)
-_iw_b = finish(dict(head=(0.10, 0.62), neck=(0.20, 0.69), mid=(0.42, 0.75), pelvis=(0.60, 0.80), l_shoulder=(0.20, 0.69), r_shoulder=(0.21, 0.69),
-                    l_hand=(0.20, 0.955), r_hand=(0.21, 0.955), l_knee=(0.76, 0.87), r_knee=(0.77, 0.87), l_foot=(0.92, 0.955), r_foot=(0.93, 0.955)),
+_iw_b = finish(dict(head=(0.128, 0.673), neck=(0.22, 0.705), mid=(0.36, 0.755), pelvis=(0.503, 0.804), l_shoulder=(0.22, 0.705), r_shoulder=(0.23, 0.705),
+                    l_hand=(0.22, 0.955), r_hand=(0.23, 0.955), l_knee=(0.734, 0.885), r_knee=(0.744, 0.885), l_foot=(0.931, 0.955), r_foot=(0.941, 0.955)),
                None, None, None, None)
-_iw_c = finish(dict(head=(0.15, 0.80), neck=(0.22, 0.72), mid=(0.34, 0.58), pelvis=(0.46, 0.46), l_shoulder=(0.22, 0.72), r_shoulder=(0.23, 0.72),
-                    l_hand=(0.20, 0.955), r_hand=(0.21, 0.955), l_knee=(0.53, 0.71), r_knee=(0.54, 0.71), l_foot=(0.60, 0.955), r_foot=(0.61, 0.955)),
+_iw_c = finish(dict(head=(0.37, 0.848), neck=(0.446, 0.793), mid=(0.563, 0.71), pelvis=(0.679, 0.626), l_shoulder=(0.446, 0.793), r_shoulder=(0.456, 0.793),
+                    l_hand=(0.22, 0.955), r_hand=(0.23, 0.955), l_knee=(0.814, 0.804), r_knee=(0.824, 0.804), l_foot=(0.929, 0.955), r_foot=(0.939, 0.955)),
                None, None, None, None)
 add_ex('inchworm', [_iw_a, _iw_b, _iw_c], loop=True, move=1.1, hold=0.5)
+# fold and hold the ankles, sink into a deep squat with the elbows inside the knees, then stand
+_ss_a = finish(dict(head=(0.40, 0.875), neck=(0.43, 0.80), mid=(0.53, 0.68), pelvis=(0.58, 0.58), l_shoulder=(0.43, 0.80), r_shoulder=(0.44, 0.80),
+                    l_hand=(0.555, 0.93), r_hand=(0.565, 0.93), l_knee=(0.555, 0.77), r_knee=(0.565, 0.77), l_foot=(0.58, 0.955), r_foot=(0.59, 0.955)),
+               None, None, None, None)
+_ss_b = side((0.61, 0.84), trunk=-125, tilt=20, hands={'l': (0.30, 0.66), 'r': (0.31, 0.665)}, elbows={'l': (0.40, 0.75), 'r': (0.41, 0.755)},
+             knees={'l': (0.37, 0.81), 'r': (0.38, 0.81)}, feet={'l': (0.50, 0.955), 'r': (0.51, 0.955)}, tl=A_TRUNK, nl=A_NECK)
 add_ex('squat-to-stand', [
-    _iw_a,
-    side((0.56, 0.80), trunk=-100, tilt=-5, arms=(110, 112), alen=(150, 150), knees={'l': (0.36, 0.72), 'r': (0.37, 0.72)}, feet={'l': (0.44, 0.955), 'r': (0.45, 0.955)}),
-    finish(with_(STAND_S(arms=(95, 97)), l_foot=(0.48, 0.96), r_foot=(0.50, 0.96)), None, None, None, None),
+    _ss_a, _ss_b,
+    finish(with_(STAND_S(arms=(95, 97), tl=A_TRUNK, nl=A_NECK), l_foot=(0.50, 0.955), r_foot=(0.51, 0.955)), None, None, None, None),
 ], loop=True, move=1.1, hold=0.6)
 _up = {'hands': {'l': (0.40, -0.03), 'r': (0.60, -0.03)}}
 add_ex('standing-side-bend', [

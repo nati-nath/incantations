@@ -148,7 +148,7 @@ HOP_LAND = shift(pose(l_hand=(0.38, 0.52), r_hand=(0.62, 0.52), pelvis=(0.5, 0.5
 HOP_AIR = shift(pose(l_hand=(0.38, 0.50), r_hand=(0.62, 0.50)), -0.06)
 # both arms reach straight overhead, torso curved into the wave
 WAVE_UP = pose(pelvis=(0.53, 0.57), l_hand=(0.34, -0.02), r_hand=(0.68, -0.02))
-WAVE_DOWN = shift(pose(pelvis=(0.47, 0.62), l_hand=(0.40, 0.33), r_hand=(0.60, 0.33),
+WAVE_DOWN = shift(pose(pelvis=(0.47, 0.62), l_hand=(0.40, 0.47), r_hand=(0.60, 0.47),
                        l_knee=(0.42, 0.80), r_knee=(0.56, 0.80)), 0.03, UPPER)
 # one arm swung up and back, the other forward and down
 ARM_SWING = pose(l_hand=(0.26, 0.58), r_hand=(0.78, 0.02))
@@ -186,16 +186,16 @@ SQUAT_TOP = pose(l_foot=(0.34, 0.96), r_foot=(0.66, 0.96), l_knee=(0.39, 0.77), 
 # arms crossed over the chest, then flung loosely open
 DEAD_ARMS_IN = pose(l_hand=(0.58, 0.26), r_hand=(0.42, 0.28))
 DEAD_ARMS_OUT = pose(l_hand=(0.16, 0.42), r_hand=(0.84, 0.42))
-# one arm raised high on the diagonal, the other swept low across the body
-GOLF = pose(pelvis=(0.46, 0.57), l_hand=(0.30, 0.56), r_hand=(0.80, -0.03))
+# both arms swung together up to one side, the far arm crossing the chest; the head turns with them
+GOLF = pose(pelvis=(0.46, 0.57), l_hand=(0.66, 0.20), r_hand=(0.80, 0.13), nose=(0.53, 0.125))
 # marches: the right knee rises as the arms open wide, then the arms close round the raised knee
 MARCH_OPEN = pose(
     l_hand=(0.10, 0.26), r_hand=(0.90, 0.26),
-    r_knee=(0.60, 0.58), r_foot=(0.59, 0.80),
+    r_knee=(0.60, 0.58), r_foot=(0.59, 0.76),
 )
 KNEE_HUG = pose(
     l_hand=(0.52, 0.45), r_hand=(0.67, 0.45),
-    r_knee=(0.59, 0.42), r_foot=(0.58, 0.64),
+    r_knee=(0.59, 0.42), r_foot=(0.58, 0.60),
 )
 # arms swung low and back, then up on the toes with both arms overhead
 TIPTOE_DOWN = pose(l_hand=(0.30, 0.52), r_hand=(0.70, 0.52))
@@ -220,14 +220,15 @@ def side(head, neck, pelvis, hands, knees, feet):
 ARMS_FRONT = side((0.47, 0.11), (0.50, 0.215), (0.50, 0.57), ((0.21, 0.23), (0.22, 0.24)),
                   ((0.49, 0.78), (0.51, 0.78)), ((0.48, 0.96), (0.52, 0.96)))
 STEP_BACK = side((0.48, 0.17), (0.51, 0.275), (0.52, 0.63), ((0.66, 0.30), (0.68, 0.31)),
-                 ((0.40, 0.79), (0.68, 0.86)), ((0.41, 0.96), (0.82, 0.955)))
+                 ((0.40, 0.79), (0.67, 0.80)), ((0.41, 0.96), (0.80, 0.955)))
 STEP_BACK_OTHER = {**STEP_BACK, 'l_knee': STEP_BACK['r_knee'], 'l_foot': STEP_BACK['r_foot'],
                    'r_knee': STEP_BACK['l_knee'], 'r_foot': STEP_BACK['l_foot']}
 
 # lunge stance, both arms reaching up and over to one side
 WAVE_LUNGE = pose(
+    pelvis=(0.5, 0.64),
     l_hand=(0.24, 0.00), r_hand=(0.56, -0.08),
-    l_knee=(0.42, 0.74), l_foot=(0.42, 0.88), r_knee=(0.68, 0.86), r_foot=(0.80, 0.98),
+    l_knee=(0.42, 0.80), l_foot=(0.41, 0.96), r_knee=(0.58, 0.86), r_foot=(0.64, 0.955),
 )
 # wide plie stance: tall with the arms overhead, then down into the squat as the arms float
 # down to a low curve in front of the hips
@@ -280,7 +281,7 @@ def floor(head, neck, pelvis, hands, knees, feet):
                 l_hand=lh, r_hand=rh, l_knee=lk, r_knee=rk, l_foot=lf, r_foot=rf)
 
 
-PRONE_LEGS = dict(knees=((0.75, 0.94), (0.75, 0.94)), feet=((0.94, 0.95), (0.94, 0.95)))
+PRONE_LEGS = dict(knees=((0.80, 0.94), (0.80, 0.94)), feet=((1.01, 0.95), (1.01, 0.95)))
 
 POSTURE = {
     # band in front of the thighs, swept overhead with straight arms, and back
@@ -294,13 +295,15 @@ POSTURE = {
         floor((0.175, 0.65), (0.27, 0.72), (0.55, 0.92), ((0.27, 0.955), (0.29, 0.955)), **PRONE_LEGS),
     ], move=1.3, hold=0.8),
     # arm relaxed, then reaching up and out on the diagonal, held
-    'stand-and-reach': dict(keys=[STAND, pose(r_hand=(0.80, 0.03))], move=1.0, hold=0.8),
-    # on all fours: the hand threads under the body, then rotates straight up to the ceiling
+    # one hand on the hip throughout; the other arm reaches up and out on the diagonal
+    'stand-and-reach': dict(keys=[pose(l_hand=(0.43, 0.50)), pose(l_hand=(0.43, 0.50), r_hand=(0.80, 0.03))], move=1.0, hold=0.8),
+    # on all fours, the far hand behind the head: the elbow threads down under the chest, then
+    # turns up to the ceiling as the head follows
     'quadruped-rotations': dict(keys=[
-        floor((0.18, 0.64), (0.30, 0.68), (0.66, 0.74), ((0.30, 0.955), (0.52, 0.90)),
-              ((0.64, 0.955), (0.66, 0.955)), ((0.86, 0.955), (0.88, 0.955))),
-        floor((0.18, 0.64), (0.30, 0.68), (0.66, 0.74), ((0.30, 0.955), (0.33, 0.42)),
-              ((0.64, 0.955), (0.66, 0.955)), ((0.86, 0.955), (0.88, 0.955))),
+        {**floor((0.20, 0.70), (0.30, 0.68), (0.66, 0.74), ((0.30, 0.955), (0.235, 0.64)),
+                 ((0.64, 0.955), (0.66, 0.955)), ((0.86, 0.955), (0.88, 0.955))), 'r_elbow': (0.36, 0.84)},
+        {**floor((0.20, 0.62), (0.30, 0.68), (0.66, 0.74), ((0.30, 0.955), (0.235, 0.58)),
+                 ((0.64, 0.955), (0.66, 0.955)), ((0.86, 0.955), (0.88, 0.955))), 'r_elbow': (0.33, 0.45)},
     ], move=1.0, hold=0.4),
     # standing against a wall (the panel behind): arms low and wide, slid up into a Y
     'wall-slides': dict(keys=[
@@ -309,10 +312,10 @@ POSTURE = {
     ], move=1.0, hold=0.2, props=[(0.14, 0.02, 0.86, 0.97)]),
     # face down: arms lifted forward into the Y, circled back to rest on the lower back
     'prone-arm-circles': dict(keys=[
-        floor((0.14, 0.905), (0.28, 0.90), (0.64, 0.92), ((0.14, 0.64), (0.17, 0.66)),
-              ((0.80, 0.935), (0.80, 0.935)), ((0.95, 0.945), (0.95, 0.945))),
-        floor((0.14, 0.905), (0.28, 0.90), (0.64, 0.92), ((0.50, 0.85), (0.52, 0.86)),
-              ((0.80, 0.935), (0.80, 0.935)), ((0.95, 0.945), (0.95, 0.945))),
+        floor((0.18, 0.905), (0.28, 0.90), (0.58, 0.92), ((-0.01, 0.86), (0.0, 0.865)),
+              ((0.83, 0.935), (0.83, 0.935)), ((1.04, 0.945), (1.04, 0.945))),
+        floor((0.18, 0.905), (0.28, 0.90), (0.58, 0.92), ((0.50, 0.85), (0.52, 0.86)),
+              ((0.83, 0.935), (0.83, 0.935)), ((1.04, 0.945), (1.04, 0.945))),
     ], move=1.4, hold=0.3),
     # half kneeling, back knee down, back foot up against a bench, front shin vertical;
     # the hips ease forward into the stretch and back
@@ -331,10 +334,10 @@ POSTURE = {
     ], move=1.6, hold=0.8),
     # on the back, knees bent: hips down, then driven up and held at the top
     'glute-bridge': dict(keys=[
-        floor((0.08, 0.895), (0.20, 0.90), (0.52, 0.93), ((0.42, 0.955), (0.44, 0.955)),
-              ((0.68, 0.78), (0.70, 0.78)), ((0.76, 0.955), (0.78, 0.955))),
-        floor((0.08, 0.895), (0.20, 0.90), (0.56, 0.77), ((0.42, 0.955), (0.44, 0.955)),
-              ((0.74, 0.77), (0.76, 0.76)), ((0.76, 0.955), (0.78, 0.955))),
+        floor((0.16, 0.895), (0.26, 0.90), (0.56, 0.93), ((0.52, 0.955), (0.53, 0.955)),
+              ((0.74, 0.78), (0.75, 0.78)), ((0.80, 0.955), (0.81, 0.955))),
+        floor((0.16, 0.895), (0.26, 0.90), (0.53, 0.78), ((0.52, 0.955), (0.53, 0.955)),
+              ((0.78, 0.77), (0.79, 0.77)), ((0.80, 0.955), (0.81, 0.955))),
     ], move=1.0, hold=1.0),
 }
 

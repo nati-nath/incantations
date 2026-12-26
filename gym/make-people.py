@@ -8,7 +8,7 @@ joint positions in make-illustrations.py (tai chi, posture) and make-library-ill
   - a person with skin, hair, a face, a top with sleeves, trousers and shoes, not lines
   - limbs that taper (wide at the hip or shoulder, narrow at the wrist or ankle)
   - the far arm and leg in a darker shade, so a side-on figure has depth
-  - a small cast of original characters (nobody's likeness), chosen per move
+  - the same person in every move (ME: a woman with light brown hair); her clothes change per move
   - a pastel circle behind the figure, one colour per body area, transparent outside it
   - the figure is fitted to the circle from the space it moves in, so floor moves fill it too
 Output: photos/<set>/<name>.webp (animated, 600x600) and photos/<set>/thumbs/<name>.webp (200x200).
@@ -59,6 +59,10 @@ CAST = [
     dict(skin=(160, 108, 74), hair=(30, 24, 22), style='pony', top=(92, 140, 226), legs=(54, 54, 62), shoe=(250, 250, 250)),
 ]
 TAI_CHI_CAST = 3                # the same calm teacher for all 15 tai chi moves
+
+# Every move shows the same person: a woman with light brown hair in a ponytail. Only her clothes
+# change from move to move (taken from the cast above), so the pictures still look different.
+ME = dict(skin=(242, 204, 176), hair=(166, 120, 80), style='pony')
 
 # moves drawn lying on the back: the face looks up, not at the floor
 FACE_UP = {'glute-bridge', 'knee-to-chest', 'pelvic-tilt', 'figure-four-lying', 'lying-hamstring-stretch'}
@@ -126,7 +130,7 @@ class Pen:
 
 # ---- the person -------------------------------------------------------------------------------
 
-R_HEAD = 47
+R_HEAD = 39
 
 
 def px(pose, k):
@@ -208,7 +212,7 @@ def draw_person(pen, pose, who, face_up=False, band=False):
     midp = P('mid') if 'mid' in pose else lerp(neck, pelvis, 0.5)
     up_t = unit(sub(neck, pelvis))
     head = P('head')
-    up_h = unit(sub(head, neck), up_t)
+    up_h = unit(sub(P('crown'), head), up_t) if 'crown' in pose else unit(sub(head, neck), up_t)   # crown: the head's own up
     face = (up_h[1], -up_h[0])              # side-on figures face left when upright
     body_face = (up_t[1], -up_t[0])
     if face_up and face[1] > 0:
@@ -254,17 +258,18 @@ def draw_person(pen, pose, who, face_up=False, band=False):
             pen.limb(midp, waist, 35, 34, top)
             pen.limb(waist, pelvis, 34, 33, legs)
             pen.limb(lerp(waist, midp, 0.15), waist, 34.5, 34.5, top)
+            pen.circle(addv(lerp(neck, midp, 0.5), mul(body_face, 19)), 21, top)   # a little shape at the chest
         else:
             L, R = P('l_shoulder'), P('r_shoulder')
             sw = unit(sub(R, L), (1, 0))
             half = max(14, length(sub(R, L)) / 2)
-            hw = max(16, min(half * 0.78, 42))
-            wl, wr = addv(waist, mul(sw, -hw)), addv(waist, mul(sw, hw))
-            hl, hr = addv(pelvis, mul(sw, -hw)), addv(pelvis, mul(sw, hw))
+            hw = max(16, min(half * 0.74, 52))
+            wl, wr = addv(waist, mul(sw, -hw * 0.86)), addv(waist, mul(sw, hw * 0.86))     # a waist
+            hl, hr = addv(pelvis, mul(sw, -hw * 1.04)), addv(pelvis, mul(sw, hw * 1.04))   # and hips
             pen.poly([hl, wl, wr, hr], legs)
             pen.limb(addv(pelvis, mul(sw, -hw + 22)), addv(pelvis, mul(sw, hw - 22)), 24, 24, legs)
-            ml = addv(lerp(neck, waist, 0.55), mul(sw, -hw * 1.02))
-            mr = addv(lerp(neck, waist, 0.55), mul(sw, hw * 1.02))
+            ml = addv(lerp(neck, waist, 0.5), mul(sw, -hw * 1.0))
+            mr = addv(lerp(neck, waist, 0.5), mul(sw, hw * 1.0))
             pen.poly([L, ml, wl, wr, mr, R], top)
             pen.limb(L, R, 19, 19, top)
             pen.limb(wl, wr, 6, 6, top)
@@ -275,7 +280,11 @@ def draw_person(pen, pose, who, face_up=False, band=False):
     if side:
         leg('r', far); arm('r', far)
         neck_(); torso()
-        leg('l'); draw_head(pen, head, up_h, face, who, False)
+        leg('l')
+        if pose.get('face_cam', (0, 0))[0] > 0.5:     # seen from above, the face turned up to look at you
+            draw_head(pen, head, up_h, (0, 1), who, True, 0.0)
+        else:
+            draw_head(pen, head, up_h, face, who, False)
         arm('l')
     else:
         leg('l'); leg('r')
@@ -292,10 +301,17 @@ def draw_person(pen, pose, who, face_up=False, band=False):
 
 def draw_props(pen, props, bg):
     wall_c = shade(bg, 0.9)
-    for x1, y1, x2, y2 in props:
+    for x1, y1, x2, y2, *kind in props:
         x1, x2, y1, y2 = x1 * W, x2 * W, y1 * H, y2 * H
         w, h = x2 - x1, y2 - y1
-        if h > 0.8 * H and w > 0.3 * W:          # a wall behind the figure
+        kind = kind[0] if kind else None
+        if kind == 'mat':                          # an exercise mat seen from above
+            pen.rect(x1, y1, x2, y2, shade(bg, 0.93), 22)
+        elif kind == 'pillow':                     # a cushion under the head
+            pen.rect(x1, y1, x2, y2, (250, 248, 244), 26)
+        elif kind == 'post':                       # a door frame seen from the side: a thin upright
+            pen.rect(x1, y1, x2, y2, shade(bg, 0.82), 3)
+        elif h > 0.8 * H and w > 0.3 * W:          # a wall behind the figure
             pen.rect(x1, y1, x2, y2, wall_c, 8)
         elif h > 0.8 * H:                         # a wall seen edge on: make it a solid block
             cx = (x1 + x2) / 2
@@ -326,15 +342,143 @@ def hand_frame(pen, curl, who):
             pen.limb(U(*a), U(*b), 16, 15, skin)
 
 
+# ---- adult proportions ------------------------------------------------------------------------
+# The poses were drawn on a skeleton with a long body (270 px from the base of the neck to the hip)
+# and short legs (297 px), so standing hands hung at the waist and the figures read as children.
+# An adult's legs are about one and a half times the body, and the wrists hang level with the
+# hips. adult() moves the upper body down the body line to TRUNK px and brings the head in a
+# little, before a pose is drawn. Legs do not change. A hand that touches something keeps
+# touching it: on the head it moves with the head, on the body it moves with that part of the
+# body, on a leg it stays, on the floor or a prop it slides along that surface, and the elbow
+# bends (or straightens) to suit. A free hand keeps the same arm shape from the new shoulder.
+
+TRUNK = 196                     # base of the neck to the hip, px (was 270)
+NECK_HEAD = 64                  # base of the neck to the centre of the head, px (was 80)
+SHOULDER_WIDEN = 1.05           # front view: shoulders a little wider than before
+ARM_LEN = 206                   # shoulder to wrist, px (was 190): an adult's arm is a little longer than the body
+
+
+def _seg_dist(p, a, b):
+    ab = sub(b, a)
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / max(1e-9, ab[0] ** 2 + ab[1] ** 2)))
+    return length(sub(p, addv(a, mul(ab, t)))), t
+
+
+def _ik(s, h, l1, l2, side_pref):
+    """Elbow for shoulder s and hand h with segment lengths l1, l2, on the side side_pref picks."""
+    d = length(sub(h, s))
+    if d >= l1 + l2 - 0.5 or d < 1e-6:
+        return lerp(s, h, l1 / (l1 + l2))
+    a = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    hgt = math.sqrt(max(0.0, l1 * l1 - a * a))
+    u = unit(sub(h, s))
+    n = (-u[1], u[0])
+    base_pt = addv(s, mul(u, a))
+    c1, c2 = addv(base_pt, mul(n, hgt)), addv(base_pt, mul(n, -hgt))
+    return c1 if side_pref(sub(c1, base_pt)) >= side_pref(sub(c2, base_pt)) else c2
+
+
+def adult(pose, props=(), ground=True, free=False):
+    """free: the hands touch nothing (tai chi), so no arm is bent to keep a contact."""
+    if pose.get('_adult'):
+        return pose
+    P = {k: (x * W, y * H) for k, (x, y) in pose.items() if isinstance(pose[k], tuple)}
+    pel, neck0 = P['pelvis'], P['neck']
+    tv = sub(neck0, pel)
+    tl = length(tv)
+    neck = addv(pel, mul(unit(tv), min(tl, TRUNK)))
+    dn = sub(neck, neck0)
+    head0 = P['head']
+    hv = sub(head0, neck0)
+    head = addv(neck, mul(unit(hv), min(length(hv), NECK_HEAD)))
+    dh = sub(head, head0)
+    side = length(sub(P['l_shoulder'], P['r_shoulder'])) < 22
+    out = dict(P)
+    out['neck'], out['head'] = neck, head
+    for k in ('nose', 'crown'):
+        if k in P:
+            out[k] = addv(P[k], dh)
+    if 'mid' in P:
+        _, t = _seg_dist(P['mid'], pel, neck0)
+        out['mid'] = addv(P['mid'], mul(dn, t))
+    sh = {}
+    for s in 'lr':
+        o = sub(P[s + '_shoulder'], neck0)
+        if not side:
+            o = mul(o, SHOULDER_WIDEN)
+        sh[s] = addv(neck, o)
+        out[s + '_shoulder'] = sh[s]
+    up = unit(sub(neck, pel))
+    body_face = (up[1], -up[0])
+    rects = [(x1 * W, y1 * H, x2 * W, y2 * H) for (x1, y1, x2, y2, *k) in props if k not in (['mat'], ['pillow'])]
+    floor_y = 0.955 * H
+    for s in 'lr':
+        s0, h0 = P[s + '_shoulder'], P[s + '_hand']
+        e0 = P.get(s + '_elbow', lerp(s0, h0, 0.5))
+        straight = _seg_dist(e0, s0, h0)[0] < 4
+        t0 = P.get(s + '_tip', h0)
+        # what does the hand touch?
+        if free:
+            v_ = sub(h0, s0)
+            k_ = min(ARM_LEN / 190, ARM_LEN * 1.03 / max(1e-6, length(v_)))
+            h = addv(sh[s], mul(v_, k_)); kind = 'free'
+            e0 = addv(s0, mul(sub(e0, s0), k_))
+        elif length(sub(h0, head0)) < R_HEAD * 1.75:
+            h = addv(h0, dh); kind = 'head'
+        elif ground and h0[1] > floor_y - 22:
+            h = (h0[0] + dn[0], h0[1]); kind = 'floor'
+        elif any(x1 - 16 < h0[0] < x2 + 16 and y1 - 16 < h0[1] < y2 + 16 for x1, y1, x2, y2 in rects):
+            x1, y1, x2, y2 = next(r for r in rects if r[0] - 16 < h0[0] < r[2] + 16 and r[1] - 16 < h0[1] < r[3] + 16)
+            vertical = (y2 - y1) > (x2 - x1) and abs(h0[1] - y1) > 18   # a hand on the top edge rests on it
+            h = (h0[0], h0[1] + dn[1]) if vertical else (h0[0] + dn[0], h0[1]); kind = 'prop'
+        elif min(_seg_dist(h0, P['pelvis'], P[k + '_knee'])[0] for k in 'lr') < 40 or \
+                min(_seg_dist(h0, P[k + '_knee'], P[k + '_foot'])[0] for k in 'lr') < 40:
+            h = h0; kind = 'leg'
+        else:
+            dist, t = _seg_dist(h0, pel, neck0)
+            other = 'r' if s == 'l' else 'l'
+            oe = P.get(other + '_elbow')
+            if dist < 60 or length(sub(h0, P[other + '_shoulder'])) < 44 or (oe is not None and length(sub(h0, oe)) < 30):
+                h = addv(h0, mul(dn, t)); kind = 'body'
+            else:
+                v_ = sub(h0, s0)
+                k_ = min(ARM_LEN / 190, ARM_LEN * 1.03 / max(1e-6, length(v_)))   # longer arms; one drawn too long is cut to length
+                h = addv(sh[s], mul(v_, k_)); kind = 'free'
+                e0 = addv(s0, mul(sub(e0, s0), k_))
+        if kind == 'free':
+            e = addv(sh[s], sub(e0, s0))
+        else:
+            l1 = l2 = (length(sub(e0, s0)) + length(sub(h0, e0))) / 2 if not straight else max(length(sub(h0, s0)), ARM_LEN * 0.85) / 2
+            l1 = l2 = min(l1, ARM_LEN / 2 * 1.05)
+            if straight:
+                outward = unit(sub(sh[s], neck), body_face) if not side else mul(body_face, -1)
+                down = unit(sub(pel, neck))
+                pref = lambda n: n[0] * outward[0] + n[1] * outward[1] + 0.5 * (n[0] * down[0] + n[1] * down[1])
+            else:
+                bend0 = sub(e0, lerp(s0, h0, 0.5))
+                pref = lambda n, b=bend0: n[0] * b[0] + n[1] * b[1]
+            e = e0 if not straight and length(sub(h, h0)) < 2 and length(sub(sh[s], s0)) < 2 else _ik(sh[s], h, l1, l2, pref)
+        out[s + '_hand'], out[s + '_elbow'] = h, e
+        out[s + '_tip'] = addv(h, sub(t0, h0))
+    res = {k: (x / W, y / H) for k, (x, y) in out.items()}
+    for k, v in pose.items():
+        if k not in res:
+            res[k] = v
+    return res
+
+
 # ---- one move ---------------------------------------------------------------------------------
 
 def poses_of(spec):
     """The (pose, milliseconds) list for one loop, from either generator's spec format."""
     spec = dict(spec)
+    props, ground = spec.get('props', ()), spec.get('ground', True)
+    A = lambda p: adult(p, props, ground, spec.get('free', False))
     if 'path' in spec and spec['path']:
         n = round(spec.get('seconds', 3.0) * FPS)
-        return [(spec['path'](i / n), round(1000 / FPS)) for i in range(n)]
+        return [(A(spec['path'](i / n)), round(1000 / FPS)) for i in range(n)]
     keys, move, hold, loop = spec['keys'], spec.get('move', 0.8), spec.get('hold', 0.25), spec.get('loop', False)
+    keys = [A(k) for k in keys]
     seq = keys + [keys[0]] if loop else keys + keys[-2::-1]
     out = []
     for a, b in zip(seq, seq[1:]):
@@ -346,11 +490,16 @@ def poses_of(spec):
     return out
 
 
+NOT_JOINTS = {'face_cam'}       # pose keys that are switches, not points
+
+
 def fit(poses, ground):
     """Scale and offset so the space the figure moves in fills the circle."""
     xs, ys = [], []
     for p, _ in poses:
         for k, (x, y) in p.items():
+            if k in NOT_JOINTS:
+                continue
             xs.append(x * W); ys.append(y * H)
     pad = R_HEAD + 14
     x1, x2, y1, y2 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + 18
@@ -375,8 +524,8 @@ def render(poses, who, bg, scale, ox, oy, ground=True, props=(), face_up=False, 
     mask = mask.resize((S, S), Image.LANCZOS)
     xs = None
     if ground:
-        xs = [x * W for p, _ in poses for k, (x, y) in p.items() if y * H > 0.8 * H] or \
-             [x * W for p, _ in poses for k, (x, y) in p.items()]
+        xs = [x * W for p, _ in poses for k, (x, y) in p.items() if y * H > 0.8 * H and k not in NOT_JOINTS] or \
+             [x * W for p, _ in poses for k, (x, y) in p.items() if k not in NOT_JOINTS]
     for p, ms in poses:
         img = clean.copy()
         pen = Pen(img, scale, ox, oy)
@@ -396,7 +545,7 @@ def render(poses, who, bg, scale, ox, oy, ground=True, props=(), face_up=False, 
 def job(item):
     folder, name, area, cast_i = item
     spec = SPECS[folder][name]
-    who = CAST[cast_i]
+    who = {**CAST[cast_i], **ME}
     bg = BG.get(area, BG['full-body'])
     spec = dict(spec)
     ground = spec.get('ground', True)
@@ -431,7 +580,7 @@ def job(item):
     return f'{out} ({len(imgs)} frames, {os.path.getsize(out) // 1024} KB)'
 
 
-SPECS = {'photos/tai-chi': base.TAI_CHI, 'photos/posture': base.POSTURE, 'photos/library': lib.LIB}
+SPECS = {'photos/tai-chi': {k: {**v, 'free': True} for k, v in base.TAI_CHI.items()}, 'photos/posture': base.POSTURE, 'photos/library': lib.LIB}
 
 
 def jobs():

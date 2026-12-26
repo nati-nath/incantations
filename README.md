@@ -41,8 +41,9 @@ With Destiny, Wealth Mastery, Life Mastery and Leadership Academy manuals.
 
 ## Version 2 (branch `v2-spring`): Today, Exercises, player
 
-The layout follows the Spring stretching app; the look stays Ritual's own (black, monospace,
-hard edges, yellow, red and blue).
+The layout follows the Spring stretching app. The look is a light, iOS-style theme: the system
+font (rounded for headings and numbers), white rounded cards on a soft grey ground with a pale
+wash of colour at the top, pill buttons in system blue, and a floating tab bar.
 
 - **Today** is always the first screen when the app opens. From the top: greeting and date, a
   streak chip (days in a row with any practice), the daily incantation (same rotation and
@@ -87,11 +88,13 @@ back reset, Hips and hamstrings, Neck and shoulders, Bedtime wind-down, Full bod
 ### Pictures
 
 Every move (tai chi, posture and library, 77 in all) is a flat, coloured drawing of a person on a
-pastel circle, one colour per body area, drawn by `gym/make-people.py`. The people are a small cast
-of original characters, not anyone's likeness. The poses come from the joint positions in
+pastel circle, one colour per body area, drawn by `gym/make-people.py`. Every move shows the same
+person: a woman with light brown hair in a ponytail; only her clothes change from move to move.
+Each pose goes through an `adult()` step that sets adult proportions (body, head, arm and leg
+lengths) and keeps a hand on whatever it touches (head, leg, floor, wall, chair or table). The poses come from the joint positions in
 `gym/make-illustrations.py` (tai chi, posture) and `gym/make-library-illustrations.py` (library);
 those two files no longer draw anything themselves. In the player, a ring round the picture fills
-as the move runs (yellow for a move, blue for get ready). To change a picture, edit the pose and run
+as the move runs (blue for a move, violet for get ready). To change a picture, edit the pose and run
 `python3 make-people.py <name>` in `gym/`.
 
 ## Tai chi and posture routines
