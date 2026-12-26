@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-26T12:30:11",
+ "run_at": "2026-12-26T12:32:00",
  "url": "http://localhost:8931/",
  "passed": 60,
  "total": 60,
@@ -227,7 +227,7 @@
   {
    "check": "different input: Posture runs to the end (10 s rests)",
    "pass": true,
-   "detail": "planned 660 s, took 660.001 s"
+   "detail": "planned 660 s, took 660.002 s"
   },
   {
    "check": "Posture logs to the Posture calendar as in v1 (11 min)",
