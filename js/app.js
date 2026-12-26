@@ -219,13 +219,6 @@ const App = (() => {
       ((e.also || []).length ? ' + ' + e.also.map(Library.areaName).join(', ') : '') + ' · ' + e.position + ' · ' + (e.equipment === 'none' ? 'no equipment' : e.equipment);
     $('det-cue').textContent = e.cue || '';
     $('det-caution').textContent = e.caution ? '⚠ ' + e.caution : '';
-    const src = $('det-sources');
-    src.innerHTML = '';
-    (e.sources || []).slice(0, 3).forEach(u => {
-      const a = el('a', null, (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (x) { return u; } })());
-      a.href = u; a.target = '_blank'; a.rel = 'noopener';
-      src.appendChild(a);
-    });
     $('det-start').onclick = () => { closeSheets(); play(Library.single(e)); };
     const mine = $('det-mine');
     const paint = () => { mine.textContent = Library.isMine(e.id) ? '✓ In my routine' : '+ My routine'; mine.classList.toggle('on', Library.isMine(e.id)); };

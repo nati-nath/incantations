@@ -53,7 +53,7 @@ wash of colour at the top, pill buttons in system blue, and a floating tab bar.
   An area opens its moves with Start all, plus shorter 5 and 10 minute versions.
 - **Exercises** lists every routine and every move (77: 53 stretching moves, the 15 tai chi
   moves and the 9 posture moves). Search, area chips, and quick picks: No equipment, No floor,
-  Gentle, In my routine. A move opens a detail sheet: animation, cue, caution, source, Start
+  Gentle, In my routine. A move opens a detail sheet: animation, cue, caution, Start
   (that move alone) and + My routine (your own routine, kept on the device).
 - **The player** opens full screen. Most of it is the pose picture. Under it: the cue, the
   countdown, Next up, then done / to go / total. Tap that bar for the list of every move, with

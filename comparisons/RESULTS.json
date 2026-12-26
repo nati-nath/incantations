@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-26T14:25:55",
+ "run_at": "2026-12-26T16:32:04",
  "url": "http://localhost:8931/",
  "passed": 62,
  "total": 62,
@@ -80,7 +80,7 @@
    "detail": "55 shown"
   },
   {
-   "check": "detail sheet shows cue and source",
+   "check": "detail sheet shows cue, no source line",
    "pass": true,
    "detail": ""
   },
@@ -192,12 +192,12 @@
   {
    "check": "whole routine runs by itself to the finish screen",
    "pass": true,
-   "detail": "planned 520 s, took 521.001 s"
+   "detail": "planned 520 s, took 521.002 s"
   },
   {
    "check": "routine length matches the plan to within 2 s",
    "pass": true,
-   "detail": "planned 520 s, took 521.001 s"
+   "detail": "planned 520 s, took 521.002 s"
   },
   {
    "check": "finished routine is in the history (stretching, today)",

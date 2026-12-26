@@ -156,7 +156,7 @@ def session_one(p):
     check('quick pick "No floor" hides every floor move', not set(shown) & set(floor_left) and len(shown) > 10, f'{len(shown)} shown')
     page.locator('#ex-quick .chip', has_text='No floor').click(); page.clock.run_for(200)
     page.locator('#ex-list .ex-row').filter(has=page.get_by_text('Cat-cow', exact=True)).click(); page.clock.run_for(400)
-    check('detail sheet shows cue and source', len(page.text_content('#det-cue')) > 40 and page.locator('#det-sources a').count() >= 1)
+    check('detail sheet shows cue, no source line', len(page.text_content('#det-cue')) > 40 and page.locator('#det-sources').count() == 0)
     shot(page, '05-exercise-detail')
     page.click('#det-mine'); page.clock.run_for(100)
     check('+ My routine adds the move', page.evaluate("Library.isMine('cat-cow')"))
