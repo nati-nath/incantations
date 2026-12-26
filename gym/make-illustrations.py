@@ -382,7 +382,6 @@ def write(folder, name, spec):
 
 
 if __name__ == '__main__':
-    for name, spec in TAI_CHI.items():
-        write('photos/tai-chi', name, spec)
-    for name, spec in POSTURE.items():
-        write('photos/posture', name, spec)
+    # Version 2 draws the pictures with make-people.py, which reads the poses from this file.
+    # Running this file on its own would put the old stick figures back, so it stops here.
+    raise SystemExit('Poses only. To draw the pictures, run: python3 make-people.py')

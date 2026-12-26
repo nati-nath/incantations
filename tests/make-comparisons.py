@@ -16,6 +16,7 @@ PAIRS = [
     ('08-player-sides', ['reference/appstore/02-player-4of10-nextup-timer.png'], ['comparisons/ours/10-player-switch-sides.png', 'comparisons/ours/09-player-remaining-list.png']),
     ('09-finish', ['reference/video-frames/0019-finish-streak-1-day-week-dots-done.jpg'], ['comparisons/ours/11-finish.png']),
     ('10-history-stats', ['reference/appstore/07-stats-streak-freezes.png'], ['comparisons/ours/13-history-after.png', 'comparisons/ours/15-history-restored.png']),
+    ('12-pictures', ['reference/video-frames/0014-player-2of6-childs-pose.jpg'], ['comparisons/ours/07-player-hold.png', 'comparisons/ours/16-all-pictures.png']),
     ('11-breathing', ['reference/video-frames/box-breathing-loop-0000-1083-sheet.png'], ['comparisons/ours/12-breathing.png']),
 ]
 H = 900

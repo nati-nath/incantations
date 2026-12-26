@@ -620,7 +620,7 @@ h1 { font-family: var(--mono); font-size: 1.45rem; margin: 0; text-transform: up
 .incant-card .verdict button { padding: 0.55rem 0.9rem; font-size: 0.68rem; }
 .routine-card { flex: 0 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
 .rc-top { display: flex; gap: 0.75rem; align-items: center; }
-.rc-top img { width: 3.6rem; height: 3.6rem; object-fit: cover; border: 2px solid var(--line); filter: grayscale(1) contrast(1.15); background: #111; }
+.rc-top img { width: 3.8rem; height: 3.8rem; object-fit: cover; border-radius: 50%; }
 .rc-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .rc-status { color: var(--yellow); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
 .rc-name { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; }
@@ -636,7 +636,7 @@ h1 { font-family: var(--mono); font-size: 1.45rem; margin: 0; text-transform: up
 .wk .dot.future { opacity: 0.4; }
 .area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; flex: 0 0 auto; }
 .area-tile { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 0 0 0.45rem; text-transform: none; letter-spacing: 0; text-align: left; border-width: 2px; }
-.area-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15); border-bottom: 2px solid var(--line); background: #111; }
+.area-tile img { width: 82%; margin: 0.45rem auto 0.15rem; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 50%; }
 .area-tile .nm { font-size: 0.7rem; text-transform: uppercase; padding: 0 0.45rem; line-height: 1.2; }
 .area-tile .ct { font-size: 0.58rem; color: var(--dim); padding: 0 0.45rem; text-transform: uppercase; }
 .area-tile:active .ct { color: #000; }
@@ -654,7 +654,7 @@ h1 { font-family: var(--mono); font-size: 1.45rem; margin: 0; text-transform: up
 .ex-list-head { display: flex; justify-content: space-between; align-items: flex-end; flex: 0 0 auto; }
 .ex-row, .rt-row { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.5rem 0; border: none; border-bottom: 1px solid var(--line-soft); text-align: left; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .ex-row:active { background: #1a1a1a; color: var(--ink); transform: none; }
-.ex-row img, .rt-row img { width: 3rem; height: 3rem; flex: 0 0 auto; object-fit: cover; border: 1px solid var(--line-soft); filter: grayscale(1) contrast(1.15); background: #111; }
+.ex-row img, .rt-row img { width: 3.2rem; height: 3.2rem; flex: 0 0 auto; object-fit: cover; border-radius: 50%; }
 .ex-row .tx, .rt-row .tx { flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .rt-row .tx { border: none; padding: 0; text-align: left; text-transform: none; letter-spacing: 0; }
 .rt-row .tx:active { background: transparent; color: var(--ink); transform: none; }
@@ -676,8 +676,8 @@ h3.sub { font-size: 0.68rem; color: var(--dim); text-transform: uppercase; lette
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
 .sheet-head h2 { margin: 0; font-size: 1.15rem; text-transform: uppercase; }
 .sheet-scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
-.det-photo { border: 3px solid var(--line); aspect-ratio: 640 / 760; max-height: 48vh; margin: 0 auto; background: #000; }
-.det-photo img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1) contrast(1.15); }
+.det-photo { aspect-ratio: 1; max-height: 44vh; max-width: 100%; margin: 0 auto; }
+.det-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .det-cue { font-size: 0.85rem; line-height: 1.45; }
 .det-sources { display: flex; gap: 0.6rem; flex-wrap: wrap; font-size: 0.66rem; text-transform: uppercase; }
 .det-sources::before { content: "Source:"; color: var(--dim); }
@@ -699,9 +699,17 @@ h3.sub { font-size: 0.68rem; color: var(--dim); text-transform: uppercase; lette
 .toggle { font-size: 0.52rem; padding: 0.25rem 0.4rem; border: 1px solid var(--line-soft); color: var(--dim); }
 .toggle.on { border-color: var(--yellow); color: var(--yellow); }
 #player .gym-segments { max-width: none; }
-.pl-wrap { position: relative; flex: 1 1 auto; min-height: 0; border: 3px solid var(--line); overflow: hidden; background: #000; transition: border-color 0.2s; }
-.pl-wrap.flash { border-color: var(--yellow); }
-.pl-wrap img { width: 100%; height: 100%; object-fit: contain; padding-bottom: 3.3rem; display: block; filter: grayscale(1) contrast(1.15); }
+.pl-wrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #000; }
+/* the picture is a pastel circle; a ring round it fills as the move runs */
+.pl-stage { position: absolute; inset: 0 0 3.3rem 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.pl-circle { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+.pl-circle img { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; display: block; border-radius: 50%; }
+.pl-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.pl-ring circle { fill: none; stroke-width: 2.4; }
+.pl-ring .trk { stroke: #262626; }
+.pl-ring .arc { stroke: var(--yellow); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.25s linear; }
+.pl-ring .arc.rest { stroke: var(--blue); }
+.pl-wrap.flash .pl-ring .trk { stroke: var(--yellow); }
 .pl-side { position: absolute; top: 0; left: 0; display: none; background: var(--blue); color: #fff; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.6rem; border-right: 3px solid var(--line); border-bottom: 3px solid var(--line); }
 .pl-side.show { display: block; z-index: 2; }
 .pl-cue { margin: 0; font-size: 0.78rem; line-height: 1.4; flex: 0 0 auto; text-align: left; }
@@ -765,3 +773,4 @@ h3.sub { font-size: 0.68rem; color: var(--dim); text-transform: uppercase; lette
 .area-lengths button { flex: 1 1 0; font-size: 0.66rem; padding: 0.6rem 0.3rem; }
 #pl-complete .week { width: min(20rem, 86%); margin-top: 0.4rem; }
 .rt-row .mt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#player .gym-name-badge { border-top: none; text-align: center; }

@@ -1,7 +1,7 @@
 // Offline copy of the app. Network first, always: when online you get the
 // latest files straight away (no need to delete and re-add the home screen
 // icon, which is what wipes the history). The cache is only used offline.
-const CACHE = 'ritual-v2';
+const CACHE = 'ritual-v3';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

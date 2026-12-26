@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-26T12:32:00",
+ "run_at": "2026-12-26T13:51:01",
  "url": "http://localhost:8931/",
- "passed": 60,
- "total": 60,
+ "passed": 62,
+ "total": 62,
  "checks": [
   {
    "check": "opens on Today, not the last tab (app.tab.v1 was \"gym\")",
@@ -110,6 +110,16 @@
    "detail": "0:44"
   },
   {
+   "check": "pose picture is a colour drawing in a circle (no grey filter, square picture, round)",
+   "pass": true,
+   "detail": "{'w': 600, 'h': 600, 'filter': 'none', 'radius': '50%'}"
+  },
+  {
+   "check": "ring round the picture fills as the move runs (half way = about half full)",
+   "pass": true,
+   "detail": "3 % after 1 s, 51 % at half way"
+  },
+  {
    "check": "3-2-1 warning beeps at 3, 2 and 1 seconds left",
    "pass": true,
    "detail": "warnings at [42, 43, 44] s, move is 45 s"
@@ -122,7 +132,7 @@
   {
    "check": "get-ready phase after the move, \"Next in\" countdown",
    "pass": true,
-   "detail": "5"
+   "detail": "4"
   },
   {
    "check": "get-ready shows what is coming and Start now",
@@ -182,12 +192,12 @@
   {
    "check": "whole routine runs by itself to the finish screen",
    "pass": true,
-   "detail": "planned 520 s, took 521.001 s"
+   "detail": "planned 520 s, took 520.001 s"
   },
   {
    "check": "routine length matches the plan to within 2 s",
    "pass": true,
-   "detail": "planned 520 s, took 521.001 s"
+   "detail": "planned 520 s, took 520.001 s"
   },
   {
    "check": "finished routine is in the history (stretching, today)",
@@ -227,7 +237,7 @@
   {
    "check": "different input: Posture runs to the end (10 s rests)",
    "pass": true,
-   "detail": "planned 660 s, took 660.002 s"
+   "detail": "planned 660 s, took 660.001 s"
   },
   {
    "check": "Posture logs to the Posture calendar as in v1 (11 min)",

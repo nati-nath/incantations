@@ -523,8 +523,6 @@ def write(name, spec, folder='photos/library'):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    only = set(sys.argv[1:])
-    for name, spec in LIB.items():
-        if not only or name in only:
-            write(name, spec)
+    # Version 2 draws the pictures with make-people.py, which reads the poses from this file.
+    # Running this file on its own would put the old stick figures back, so it stops here.
+    raise SystemExit('Poses only. To draw the pictures, run: python3 make-people.py')

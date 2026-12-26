@@ -2,7 +2,7 @@
 
 Spring evidence is in `reference/` (sources and dates in `reference/SOURCES.md`, the feature list in
 `reference/FEATURES.md`). Ritual evidence is in `comparisons/ours/` and in `comparisons/RESULTS.json`
-(60 checks from `tests/e2e.py`, all pass). The side-by-side pictures are in `comparisons/side-by-side/`.
+(62 checks from `tests/e2e.py`, all pass). The side-by-side pictures are in `comparisons/side-by-side/`.
 
 "Verified" means there is evidence from both apps. "Ours only" means Ritual is tested but Spring's side
 is only described in text, not seen or heard.
@@ -21,6 +21,7 @@ is only described in text, not seen or heard.
 | 8 | Look at one move | Animation, cue, caution, source, Start, + My routine | website/05 | `ours/05-exercise-detail.png` | Verified |
 | 9 | Start a move from the Exercises tab | Player with that move alone, "1 of 1" | website/05 ("Try it") | check "plays that one move" | Verified |
 | 10 | Follow the pose | Pose picture is the largest element: 39 % of the screen (Spring about 23 %) | website/04 | `ours/07-player-hold.png`; size check | Verified |
+| 10b | See a person, not a stick figure | Coloured drawing of a person on a pastel circle, ring round it fills as the move runs (half way = 51 %) | user-screenshots/04, video-frames/0014 | `ours/07-player-hold.png`; picture and ring checks | Verified |
 | 11 | See moves done, total, and what is left | "0 done · 9 to go · 9 total"; tap for the list, done moves struck through | website/04 ("x of N", list button) | `ours/09-player-remaining-list.png` | Verified |
 | 12 | Pause, back, forward | Pause holds the timer; Back restarts after 3 s, else goes to the move before; Next | help 5.14, 5.15 (described) | pause and Back checks | Ours only for Back rules |
 | 13 | Countdown | m:ss, one step a second | video t=7.27 to 9.80 s, one step a second | check "0:44" after 1 s | Verified |

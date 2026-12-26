@@ -1,7 +1,7 @@
 RITUAL 2 - OPEN ME FIRST
 ========================
 
-Status: built and tested on this computer. 60 of 60 checks pass. Not yet on your iPhone,
+Status: built and tested on this computer. 62 of 62 checks pass. Not yet on your iPhone,
 because that needs a push to GitHub, and I did not publish anything.
 All work is on the git branch v2-spring. The branch main is the version on your phone now.
 
@@ -17,7 +17,7 @@ All work is on the git branch v2-spring. The branch main is the version on your 
   comparisons/COMPARISON.md     your workflow, one row per action, Spring against Ritual
   comparisons/side-by-side/     Spring on the left, Ritual on the right, 11 moments
   comparisons/ours/             every screen from the last test run
-  comparisons/RESULTS.json      the 60 checks, with the measured times
+  comparisons/RESULTS.json      the 62 checks, with the measured times
 
 
 2. 30-SECOND TEST
@@ -26,6 +26,7 @@ All work is on the git branch v2-spring. The branch main is the version on your 
   2. Tap the Lower back tile, then "5 min". The player opens. Tap Start.
      You hear one short tone. The countdown runs.
   3. Wait for the end of the first move: 3 short beeps at 3, 2, 1, then a long high beep.
+     The ring round the picture fills as the move runs.
      The screen says "Next in 5" and shows the next pose. Tap "Start now".
   4. Tap the "done / to go / total" bar. The list of moves opens; the first one is struck through.
   5. Tap Pause, then the X. Go to Exercises and type "neck" in the search box.
@@ -68,7 +69,9 @@ All work is on the git branch v2-spring. The branch main is the version on your 
   exercises/library.json         53 stretching moves and 8 routines
   research/                      the research behind them, with sources (NHS, CSP, Harvard,
                                  Cleveland Clinic, ACE, ACSM) and the hold-time guidance
-  gym/make-library-illustrations.py   draws the new figures (original line drawings)
+  gym/make-people.py             draws every picture: a coloured person on a pastel circle
+                                 (original characters). Poses are in make-illustrations.py
+                                 and make-library-illustrations.py
   tests/e2e.py                   the full test; tests/inputs/ the generated test data
   finished-examples/             a backup file made by the test run
   reference/                     Spring evidence: App Store pictures, demo frames, SOURCES.md,

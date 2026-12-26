@@ -84,8 +84,15 @@ guidance in `research/exercise-sources.md`: NHS, CSP, Harvard Health, Cleveland 
 ACSM). Holds are 30 s a side by default and 40 to 60 s for flows, in line with ACSM's 10 to
 30 s holds and about 60 s per muscle group. Eight routines: Morning wake-up, Desk break, Lower
 back reset, Hips and hamstrings, Neck and shoulders, Bedtime wind-down, Full body 10, Typing reset.
-Pictures are original line figures from `gym/make-library-illustrations.py`, cropped to the
-figure by `gym/crop-to-figure.py`.
+### Pictures
+
+Every move (tai chi, posture and library, 77 in all) is a flat, coloured drawing of a person on a
+pastel circle, one colour per body area, drawn by `gym/make-people.py`. The people are a small cast
+of original characters, not anyone's likeness. The poses come from the joint positions in
+`gym/make-illustrations.py` (tai chi, posture) and `gym/make-library-illustrations.py` (library);
+those two files no longer draw anything themselves. In the player, a ring round the picture fills
+as the move runs (yellow for a move, blue for get ready). To change a picture, edit the pose and run
+`python3 make-people.py <name>` in `gym/`.
 
 ## Tai chi and posture routines
 
@@ -116,8 +123,8 @@ manifest.webmanifest      app name and colours for the home screen
 icon-180.png, icon-512.png, make-icon.py   home screen icons
 incantations/incantations.json   the collection. File order is rotation order. `id` is permanent
 gym/tai-chi.json, gym/posture.json   the two version 1 routines (posture now also names an area per move)
-gym/photos/               animated figures: tai-chi/, posture/, library/, each with thumbs/
-gym/make-illustrations.py, gym/make-library-illustrations.py, gym/crop-to-figure.py
+gym/photos/               animated pictures (600x600, round): tai-chi/, posture/, library/, each with thumbs/
+gym/make-people.py        draws the pictures; poses are in make-illustrations.py and make-library-illustrations.py
 exercises/library.json    the stretching library and its routines
 breathing/presets.json    named breathing techniques
 research/                 the research behind the library, with sources

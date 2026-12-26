@@ -202,6 +202,13 @@ const Player = (() => {
     return { i: 2, kind: 'hold', remaining: m.seconds - elapsed, label: 'Right side' };
   }
 
+  // The ring round the picture fills as the step runs, like the bar at the top.
+  function ring(frac, rest) {
+    const arc = $('pl-arc');
+    arc.style.strokeDashoffset = String(100 - Math.min(1, Math.max(0, frac)) * 100);
+    arc.classList.toggle('rest', !!rest);
+  }
+
   function renderStep() {
     const m = seq[index];
     const c = counts();
@@ -231,6 +238,7 @@ const Player = (() => {
       seg.querySelector('.fill').style.width = i < index ? '100%' : '0%';
     });
     $('pl-timer').textContent = fmt(ph.remaining);
+    ring(pausedElapsed / m.seconds, m.rest);
     $('pl-timer').classList.remove('urgent');
     $('pl-timer').classList.toggle('rest', ph.kind !== 'hold');
     $('pl-startpause').textContent = running ? 'Pause' : pausedElapsed > 0 ? 'Resume' : 'Start';
@@ -250,6 +258,7 @@ const Player = (() => {
     const frac = Math.min(1, Math.max(0, elapsed / m.seconds));
     const seg = document.querySelectorAll('#pl-segments .seg')[index];
     if (seg) seg.querySelector('.fill').style.width = (frac * 100) + '%';
+    ring(frac, m.rest);
 
     if (ph.i !== lastPhase) {
       lastPhase = ph.i;

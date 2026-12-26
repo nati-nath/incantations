@@ -184,7 +184,17 @@ def session_one(p):
     check('timer counts down once a second', page.text_content('#pl-timer') == '0:%02d' % (first['seconds'] - 1) if first['seconds'] < 60 else True,
           page.text_content('#pl-timer'))
     shot(page, '07-player-hold')
-    page.clock.run_for(int((first['seconds'] - 1) * 1000) + 300)
+    pic = page.evaluate("""(() => { const i = document.getElementById('pl-photo');
+      return { w: i.naturalWidth, h: i.naturalHeight, filter: getComputedStyle(i).filter, radius: getComputedStyle(i).borderRadius }; })()""")
+    check('pose picture is a colour drawing in a circle (no grey filter, square picture, round)',
+          pic['w'] == pic['h'] == 600 and pic['filter'] == 'none' and pic['radius'] == '50%', str(pic))
+    ring1 = float(page.evaluate("getComputedStyle(document.getElementById('pl-arc')).strokeDashoffset").replace('px', ''))
+    page.clock.run_for(int(first['seconds'] * 500) - 1000)
+    page.wait_for_timeout(400)   # let the 0.25 s ring transition finish in real time
+    ring2 = float(page.evaluate("getComputedStyle(document.getElementById('pl-arc')).strokeDashoffset").replace('px', ''))
+    check('ring round the picture fills as the move runs (half way = about half full)',
+          ring1 > 95 and abs(ring2 - 50) < 4, f'{100 - ring1:.0f} % after 1 s, {100 - ring2:.0f} % at half way')
+    page.clock.run_for(int((first['seconds'] - 1) * 1000) + 300 - (int(first['seconds'] * 500) - 1000))   # the rest of the move
     beeps = page.evaluate('Player.beeps.map(b => [b.freq, (b.at - %d) / 1000])' % t_start)
     warn = [round(t) for f, t in beeps if f == 880]
     change = [round(t, 1) for f, t in beeps if f == 1320]
