@@ -1,0 +1,82 @@
+RITUAL 2 - OPEN ME FIRST
+========================
+
+Status: built and tested on this computer. 60 of 60 checks pass. Not yet on your iPhone,
+because that needs a push to GitHub, and I did not publish anything.
+All work is on the git branch v2-spring. The branch main is the version on your phone now.
+
+
+1. OPEN FIRST
+-------------
+  ./run.sh            (or: python3 -m http.server 8931 --bind 127.0.0.1)
+  then open           http://localhost:8931/
+
+  For the phone view in Chrome: right-click > Inspect > the phone icon > iPhone 13.
+
+  Then look at:
+  comparisons/COMPARISON.md     your workflow, one row per action, Spring against Ritual
+  comparisons/side-by-side/     Spring on the left, Ritual on the right, 11 moments
+  comparisons/ours/             every screen from the last test run
+  comparisons/RESULTS.json      the 60 checks, with the measured times
+
+
+2. 30-SECOND TEST
+-----------------
+  1. Open the app. It opens on Today: your incantation, today's routine, Browse by area.
+  2. Tap the Lower back tile, then "5 min". The player opens. Tap Start.
+     You hear one short tone. The countdown runs.
+  3. Wait for the end of the first move: 3 short beeps at 3, 2, 1, then a long high beep.
+     The screen says "Next in 5" and shows the next pose. Tap "Start now".
+  4. Tap the "done / to go / total" bar. The list of moves opens; the first one is struck through.
+  5. Tap Pause, then the X. Go to Exercises and type "neck" in the search box.
+
+  For the history: History tab > Keep your history > Save backup.
+
+
+3. TO PUT IT ON YOUR IPHONE (you do this; it publishes)
+-------------------------------------------------------
+  git checkout main && git merge v2-spring && git push
+
+  Then on the iPhone: close the Ritual app fully and open it again (do NOT delete the
+  icon - deleting the icon deletes its history). Your history, votes and breathing
+  settings carry over: version 2 reads the same storage keys as version 1.
+  After the first open: History > Save backup > Save to Files. Do this now and then.
+
+  Why history was lost before: an iPhone deletes a home screen app's storage with its icon.
+  Now updates arrive on the next open (sw.js), so there is no need to re-add the icon,
+  and the backup survives even if the icon goes.
+
+
+4. NOT VERIFIED
+---------------
+  - Sound on the iPhone, and that the beeps and the music play over Spotify (needs iOS 17+;
+    the ring/silent switch mutes them). The test counts each beep the app makes, but the
+    test browser has no speaker.
+  - The upgrade on your real phone: that the history you have there shows in version 2.
+    The test used realistic copies of version 1 data (tests/inputs/), not your phone's data.
+  - Save to Files from the iPhone share sheet.
+  - Spring's own sounds: its demo video has no audio, so the sound match is from Spring's
+    help pages only.
+
+  Smallest action to verify these: do step 3, then the 30-second test on the phone with
+  Spotify playing.
+
+
+5. WHAT IS WHERE
+----------------
+  index.html, css/, js/          the app (no build step)
+  exercises/library.json         53 stretching moves and 8 routines
+  research/                      the research behind them, with sources (NHS, CSP, Harvard,
+                                 Cleveland Clinic, ACE, ACSM) and the hold-time guidance
+  gym/make-library-illustrations.py   draws the new figures (original line drawings)
+  tests/e2e.py                   the full test; tests/inputs/ the generated test data
+  finished-examples/             a backup file made by the test run
+  reference/                     Spring evidence: App Store pictures, demo frames, SOURCES.md,
+                                 FEATURES.md. Kept out of git (.gitignore): it is Spring's
+                                 material and your repo is public.
+
+  Spring features not built (not in your workflow): AI builder, badges, streak freezes,
+  chime styles, the hold stepper. Ask if you want one.
+
+  To run the test again: ./run.sh in one terminal, then  python3 tests/e2e.py
+  To run the tests I installed the Chromium system libraries on this workspace (apt).

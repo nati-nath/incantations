@@ -1,0 +1,1216 @@
+{
+ "_readme": "Stretching and mobility library for the app. Built from research/exercise-library.json (sources, dosage guidance and the key poses each drawing follows are there). Each exercise: seconds is one side when per_side is true. Routines list exercise ids; ids starting posture- come from gym/posture.json. rest_seconds is the get-ready pause between moves. Images are made by gym/make-library-illustrations.py.",
+ "exercises": [
+  {
+   "id": "neck-rotation",
+   "name": "Neck rotation",
+   "area": "neck",
+   "also": [],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 40,
+   "per_side": false,
+   "cue": "Sit tall with your shoulders down and slowly turn your head towards one shoulder, hold for 5 seconds, then turn to the other side. Turn only as far as is comfortable.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1"
+   ],
+   "image": "gym/photos/library/neck-rotation.webp"
+  },
+  {
+   "id": "neck-side-tilt",
+   "name": "Ear to shoulder",
+   "area": "neck",
+   "also": [
+    "shoulders"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Sit tall, hold the side of the chair with one hand and slowly tilt your head away so the ear moves towards the other shoulder. Feel a gentle stretch along the side of your neck.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
+    "https://health.clevelandclinic.org/stretching",
+    "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain",
+    "https://health.clevelandclinic.org/posture-exercises"
+   ],
+   "image": "gym/photos/library/neck-side-tilt.webp"
+  },
+  {
+   "id": "chin-tuck",
+   "name": "Chin tuck",
+   "area": "neck",
+   "also": [
+    "upper-back"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Sit tall and draw your chin straight back without looking up or down, as if making a double chin. Hold for a few seconds, relax and repeat.",
+   "caution": "",
+   "sources": [
+    "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain",
+    "https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://health.clevelandclinic.org/posture-exercises"
+   ],
+   "image": "gym/photos/library/chin-tuck.webp"
+  },
+  {
+   "id": "upper-trap-stretch",
+   "name": "Upper trapezius stretch",
+   "area": "neck",
+   "also": [
+    "shoulders"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Hold the chair seat with one hand and lean your body away and slightly forward, letting your head tilt away from the held side. Feel the stretch along the top of the shoulder into the neck.",
+   "caution": "Stop if you feel dizzy.",
+   "sources": [
+    "https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/"
+   ],
+   "image": "gym/photos/library/upper-trap-stretch.webp"
+  },
+  {
+   "id": "levator-scapulae-stretch",
+   "name": "Levator scapulae stretch",
+   "area": "neck",
+   "also": [
+    "shoulders",
+    "upper-back"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Hold the chair with one hand, turn your head away and look down towards the opposite armpit. Rest the other hand on your head for weight only, and feel the stretch at the back corner of the neck.",
+   "caution": "Do not pull on your head.",
+   "sources": [
+    "https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/"
+   ],
+   "image": "gym/photos/library/levator-scapulae-stretch.webp"
+  },
+  {
+   "id": "shoulder-rolls",
+   "name": "Shoulder rolls",
+   "area": "shoulders",
+   "also": [
+    "neck",
+    "upper-back"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Lift your shoulders up towards your ears, then roll them back and down in a slow circle. Do half the time forwards and half backwards, breathing in as you lift and out as you lower.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/stretching",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/shoulder-rolls.webp"
+  },
+  {
+   "id": "cross-body-shoulder-stretch",
+   "name": "Cross-body shoulder stretch",
+   "area": "shoulders",
+   "also": [
+    "upper-back"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Bring one straight arm across your chest and use the other hand on the elbow to press it gently closer. Keep the shoulder down and feel the stretch at the back of the shoulder.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/stretching"
+   ],
+   "image": "gym/photos/library/cross-body-shoulder-stretch.webp"
+  },
+  {
+   "id": "overhead-triceps-stretch",
+   "name": "Overhead triceps stretch",
+   "area": "shoulders",
+   "also": [],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Reach one arm up, bend the elbow and let the hand drop to the middle of your back. Use the other hand to press the elbow gently and feel the stretch along the back of the upper arm.",
+   "caution": "",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/",
+    "https://health.clevelandclinic.org/stretching",
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/overhead-triceps-stretch.webp"
+  },
+  {
+   "id": "wall-angels",
+   "name": "Wall angels",
+   "area": "shoulders",
+   "also": [
+    "upper-back",
+    "chest"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "medium",
+   "seconds": 45,
+   "per_side": false,
+   "cue": "Stand with your back, head and shoulder blades against a wall and slowly slide your arms out and up overhead, keeping the backs of your hands on the wall. Hold for a few seconds at the top, then slide back down.",
+   "caution": "Only go as high as you can while your hands stay on the wall.",
+   "sources": [
+    "https://health.clevelandclinic.org/posture-exercises"
+   ],
+   "image": "gym/photos/library/wall-angels.webp"
+  },
+  {
+   "id": "table-lat-stretch",
+   "name": "Table lat stretch",
+   "area": "shoulders",
+   "also": [
+    "upper-back",
+    "hamstrings"
+   ],
+   "position": "standing",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Put your hands on a table or chair back, step back and push your hips back until your arms and back form a flat line. Keep your chin tucked and feel the stretch under the arms and along the sides of the back.",
+   "caution": "",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/198/90-lat-stretch/",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/table-lat-stretch.webp"
+  },
+  {
+   "id": "seated-twist",
+   "name": "Seated upper-body twist",
+   "area": "upper-back",
+   "also": [
+    "lower-back"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 40,
+   "per_side": false,
+   "cue": "Sit tall with your feet flat, cross your arms and turn your upper body to one side without moving your hips. Hold for 5 seconds, then turn to the other side.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/",
+    "https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/seated-twist.webp"
+  },
+  {
+   "id": "thread-the-needle",
+   "name": "Thread the needle",
+   "area": "upper-back",
+   "also": [
+    "shoulders",
+    "neck"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "On all fours, reach one arm up towards the ceiling and follow it with your eyes, then sweep it under your body and let that shoulder and the side of your head sink towards the floor. Breathe in as you open and out as you thread through.",
+   "caution": "",
+   "sources": [
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf"
+   ],
+   "image": "gym/photos/library/thread-the-needle.webp"
+  },
+  {
+   "id": "side-lying-rotation",
+   "name": "Side-lying rotation (open book)",
+   "area": "upper-back",
+   "also": [
+    "chest"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 40,
+   "per_side": true,
+   "cue": "Lie on your side with your knees bent and stacked, and slowly turn your top arm and chest open towards the other side, letting your head follow. Keep the knees together so the turn comes from the middle of your back.",
+   "caution": "",
+   "sources": [
+    "https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf",
+    "https://www.acefitness.org/resources/everyone/exercise-library/229/supine-spinal-twist-with-rib-grab-and-progressions/"
+   ],
+   "image": "gym/photos/library/side-lying-rotation.webp"
+  },
+  {
+   "id": "thoracic-extension-chair",
+   "name": "Chair back extension",
+   "area": "upper-back",
+   "also": [
+    "chest"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Sit in a chair with a backrest, support your neck with your hands and gently arch your upper back over the top of the chair. Move from the middle of your back, not the neck, and hold for 5 seconds each time.",
+   "caution": "",
+   "sources": [
+    "https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/thoracic-extension-chair.webp"
+  },
+  {
+   "id": "supported-cat-cow",
+   "name": "Desk cat-cow",
+   "area": "upper-back",
+   "also": [
+    "lower-back"
+   ],
+   "position": "standing",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 40,
+   "per_side": false,
+   "cue": "Put your hands flat on a desk with straight arms and round your back, bringing your head towards your chest. Then drop your chest, draw your shoulders back and look up, moving slowly with your breath.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain"
+   ],
+   "image": "gym/photos/library/supported-cat-cow.webp"
+  },
+  {
+   "id": "seated-chest-stretch",
+   "name": "Seated chest stretch",
+   "area": "chest",
+   "also": [
+    "shoulders"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Sit upright away from the chair back, pull your shoulders back and down and stretch your arms out to the sides and back. Gently push your chest forward and up and hold for 5 to 10 seconds.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/seated-chest-stretch.webp"
+  },
+  {
+   "id": "doorway-chest-stretch",
+   "name": "Doorway chest stretch",
+   "area": "chest",
+   "also": [
+    "shoulders",
+    "quads"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand in a doorway with your elbows bent at shoulder height and your palms on the frame. Step one foot back and lean gently forward until you feel a stretch across the chest.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/posture-exercises"
+   ],
+   "image": "gym/photos/library/doorway-chest-stretch.webp"
+  },
+  {
+   "id": "wall-chest-stretch",
+   "name": "Single-arm wall chest stretch",
+   "area": "chest",
+   "also": [
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Stand side-on to a wall and put one hand on it just below shoulder height, arm straight. Slowly turn your body away from the wall until you feel the stretch in your chest and the front of the shoulder.",
+   "caution": "",
+   "sources": [
+    "https://www.harvardhealth.org/healthy-aging-and-longevity/take-time-to-stretch"
+   ],
+   "image": "gym/photos/library/wall-chest-stretch.webp"
+  },
+  {
+   "id": "clasped-hands-chest-opener",
+   "name": "Clasped-hands chest opener",
+   "area": "chest",
+   "also": [
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "towel",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand tall, clasp your hands or hold a towel behind your back and draw your shoulders back. Lift your chest a little and press your hands away without arching your lower back.",
+   "caution": "",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/209/standing-chest-stretch/",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/clasped-hands-chest-opener.webp"
+  },
+  {
+   "id": "cat-cow",
+   "name": "Cat-cow",
+   "area": "lower-back",
+   "also": [
+    "upper-back",
+    "neck"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 60,
+   "per_side": false,
+   "cue": "On all fours, breathe out as you round your back up and let your head drop, then breathe in as you let your belly sink and lift your head and tailbone. Move slowly between the two with each breath.",
+   "caution": "",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf",
+    "https://www.acefitness.org/resources/everyone/blog/8599/7-yoga-poses-to-counteract-the-effects-of-prolonged-sitting/"
+   ],
+   "image": "gym/photos/library/cat-cow.webp"
+  },
+  {
+   "id": "childs-pose",
+   "name": "Child's pose",
+   "area": "lower-back",
+   "also": [
+    "hips",
+    "shoulders"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 45,
+   "per_side": false,
+   "cue": "From all fours, widen your knees, sit your hips back towards your heels and reach your arms forward, resting your forehead down. Breathe slowly and let the back lengthen a little more on each breath out.",
+   "caution": "Put a cushion between your heels and hips if your knees complain.",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/227/childs-pose/",
+    "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain",
+    "https://health.clevelandclinic.org/flexibility-exercises-training-stretches",
+    "https://www.guysandstthomas.nhs.uk/health-information/low-back-pain/physiotherapy-and-exercises",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1"
+   ],
+   "image": "gym/photos/library/childs-pose.webp"
+  },
+  {
+   "id": "knee-rolls",
+   "name": "Knee rolls",
+   "area": "lower-back",
+   "also": [
+    "hips"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 45,
+   "per_side": false,
+   "cue": "Lie on your back with knees bent, feet flat and arms out to the sides. Slowly lower both knees to one side, keeping both shoulders down, then bring them up and over to the other side.",
+   "caution": "Only go as far as is comfortable.",
+   "sources": [
+    "https://www.guysandstthomas.nhs.uk/health-information/low-back-pain/physiotherapy-and-exercises",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain",
+    "https://www.acefitness.org/resources/everyone/blog/8599/7-yoga-poses-to-counteract-the-effects-of-prolonged-sitting/"
+   ],
+   "image": "gym/photos/library/knee-rolls.webp"
+  },
+  {
+   "id": "knee-to-chest",
+   "name": "Knee to chest",
+   "area": "lower-back",
+   "also": [
+    "hips"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Lie on your back with knees bent and bring one knee towards your chest, holding it with your hands under the thigh. Relax your back into the floor, then lower and change legs.",
+   "caution": "",
+   "sources": [
+    "https://www.guysandstthomas.nhs.uk/health-information/low-back-pain/physiotherapy-and-exercises",
+    "https://www.csp.org.uk/conditions/back-pain/video-exercises-back-pain",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/knee-to-chest.webp"
+  },
+  {
+   "id": "pelvic-tilt",
+   "name": "Pelvic tilt",
+   "area": "lower-back",
+   "also": [],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 45,
+   "per_side": false,
+   "cue": "Lie on your back with knees bent and gently flatten your lower back into the floor by tightening your stomach. Then tilt your pelvis the other way to make a small arch, and pause in the middle each time.",
+   "caution": "",
+   "sources": [
+    "https://www.csp.org.uk/conditions/back-pain/video-exercises-back-pain",
+    "https://www.acefitness.org/resources/everyone/exercise-library/7/supine-pelvic-tilts/",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://health.clevelandclinic.org/posture-exercises"
+   ],
+   "image": "gym/photos/library/pelvic-tilt.webp"
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx back extension",
+   "area": "lower-back",
+   "also": [
+    "chest"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Lie face down and raise your head and chest onto your forearms, elbows under your shoulders and hips on the floor. Breathe slowly and, if it feels good, press up onto your hands for a little more.",
+   "caution": "Stop if it causes pain in your lower back or down a leg.",
+   "sources": [
+    "https://www.guysandstthomas.nhs.uk/health-information/low-back-pain/physiotherapy-and-exercises",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://www.acefitness.org/resources/everyone/exercise-library/16/cobra/",
+    "https://www.acefitness.org/resources/everyone/blog/8599/7-yoga-poses-to-counteract-the-effects-of-prolonged-sitting/"
+   ],
+   "image": "gym/photos/library/sphinx.webp"
+  },
+  {
+   "id": "figure-four-lying",
+   "name": "Lying figure four",
+   "area": "hips",
+   "also": [
+    "lower-back"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Lie on your back, cross one ankle over the opposite knee and hold the back of the lower thigh. Pull both legs gently towards you and feel the stretch in the buttock and outer hip.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/",
+    "https://health.clevelandclinic.org/flexibility-exercises-training-stretches",
+    "https://health.clevelandclinic.org/hip-opening-stretches",
+    "https://www.acefitness.org/resources/everyone/blog/8599/7-yoga-poses-to-counteract-the-effects-of-prolonged-sitting/",
+    "https://www.acefitness.org/resources/everyone/exercise-library/231/leg-crossover-stretch/"
+   ],
+   "image": "gym/photos/library/figure-four-lying.webp"
+  },
+  {
+   "id": "seated-figure-four",
+   "name": "Seated figure four",
+   "area": "hips",
+   "also": [
+    "lower-back"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Sit tall, rest one ankle on the opposite knee and lean forward from your hips with a long back. Feel the stretch in the hip and buttock of the crossed leg.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/flexibility-exercises-training-stretches"
+   ],
+   "image": "gym/photos/library/seated-figure-four.webp"
+  },
+  {
+   "id": "hip-90-90",
+   "name": "90/90 hip stretch",
+   "area": "hips",
+   "also": [],
+   "position": "floor",
+   "equipment": "none",
+   "level": "medium",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Sit with your front leg bent at 90 degrees in front of you and your back leg bent at 90 degrees out to the side. Sit tall with square shoulders, then, if comfortable, hinge forward over the front shin with a flat back.",
+   "caution": "Avoid if you have hip impingement or a hip or knee replacement; stop if you feel pinching.",
+   "sources": [
+    "https://health.clevelandclinic.org/90-90-stretch"
+   ],
+   "image": "gym/photos/library/hip-90-90.webp"
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly stretch",
+   "area": "hips",
+   "also": [],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Sit tall with the soles of your feet together and hold your feet. Gently lower your knees towards the floor without bouncing and feel the stretch along the inner thighs.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/",
+    "https://www.acefitness.org/resources/everyone/exercise-library/216/seated-butterfly-stretch/",
+    "https://health.clevelandclinic.org/hip-opening-stretches",
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/butterfly.webp"
+  },
+  {
+   "id": "hip-circles",
+   "name": "Hip circles",
+   "area": "hips",
+   "also": [
+    "lower-back"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand with feet hip-width apart, knees soft and hands on hips, and draw slow circles with your hips. Do half the time in each direction.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/stretching",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/hip-circles.webp"
+  },
+  {
+   "id": "lying-hamstring-stretch",
+   "name": "Lying hamstring stretch",
+   "area": "hamstrings",
+   "also": [
+    "calves"
+   ],
+   "position": "floor",
+   "equipment": "towel",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Lie on your back with one knee bent, raise the other leg and hold it behind the knee or with a towel round the foot. Draw the leg towards you while keeping it straight.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/",
+    "https://health.clevelandclinic.org/stretching"
+   ],
+   "image": "gym/photos/library/lying-hamstring-stretch.webp"
+  },
+  {
+   "id": "seated-hamstring-stretch",
+   "name": "Seated hamstring stretch",
+   "area": "hamstrings",
+   "also": [
+    "lower-back"
+   ],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Sit near the front of a chair, straighten one leg with the heel on the floor and toes up. Hinge forward from your hips with a straight back until you feel the stretch behind the thigh.",
+   "caution": "",
+   "sources": [
+    "https://www.harvardhealth.org/healthy-aging-and-longevity/take-time-to-stretch",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1",
+    "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en",
+    "https://www.harvardhealth.org/exercise-and-fitness/the-best-stretching-routines-for-men"
+   ],
+   "image": "gym/photos/library/seated-hamstring-stretch.webp"
+  },
+  {
+   "id": "standing-hamstring-hinge",
+   "name": "Standing hamstring hinge",
+   "area": "hamstrings",
+   "also": [
+    "lower-back"
+   ],
+   "position": "standing",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand behind a chair and hold its back, then hinge at the hips while keeping your back and shoulders straight. Stop when you feel the stretch behind your thighs.",
+   "caution": "",
+   "sources": [
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/standing-hamstring-hinge.webp"
+  },
+  {
+   "id": "standing-forward-bend",
+   "name": "Standing forward bend",
+   "area": "hamstrings",
+   "also": [
+    "lower-back"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand with feet together and one hand on a wall or chair, knees slightly bent. Lean forward from your hips and reach your free hand towards the floor, then come up slowly.",
+   "caution": "Keep the knees soft and rise slowly if you feel light-headed.",
+   "sources": [
+    "https://health.clevelandclinic.org/flexibility-exercises-training-stretches"
+   ],
+   "image": "gym/photos/library/standing-forward-bend.webp"
+  },
+  {
+   "id": "kneeling-hip-flexor-stretch",
+   "name": "Kneeling hip flexor stretch",
+   "area": "quads",
+   "also": [
+    "hips"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Kneel on one knee with the other foot in front, knee over ankle. Tuck your bottom under and shift your hips forward without arching your back, and feel the stretch at the front of the back hip.",
+   "caution": "Put a cushion under the kneeling knee.",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/142/kneeling-hip-flexor-stretch/",
+    "https://www.whittington.nhs.uk/default.asp?c=47047&print=1"
+   ],
+   "image": "gym/photos/library/kneeling-hip-flexor-stretch.webp"
+  },
+  {
+   "id": "standing-quad-stretch",
+   "name": "Standing quad stretch",
+   "area": "quads",
+   "also": [
+    "hips"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Hold a wall or chair, bend one knee and hold the foot, bringing the heel towards your buttock. Keep your knees together and hips forward.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/stretching",
+    "https://health.clevelandclinic.org/flexibility-exercises-training-stretches",
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/standing-quad-stretch.webp"
+  },
+  {
+   "id": "side-lying-quad-stretch",
+   "name": "Side-lying quad stretch",
+   "area": "quads",
+   "also": [
+    "hips"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Lie on your side, hold the top foot and gently draw the heel towards your buttock with your knees touching. Keep your back from arching.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/",
+    "https://www.acefitness.org/resources/everyone/exercise-library/149/side-lying-quadriceps-stretch/",
+    "https://www.csp.org.uk/conditions/back-pain/video-exercises-back-pain"
+   ],
+   "image": "gym/photos/library/side-lying-quad-stretch.webp"
+  },
+  {
+   "id": "standing-lunge-stretch",
+   "name": "Standing hip flexor lunge",
+   "area": "quads",
+   "also": [
+    "hips",
+    "calves"
+   ],
+   "position": "standing",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Stand with one foot forward and the other leg long behind you, hands on the front thigh or a counter. Lean forward into the front leg, keeping the trunk upright, until you feel a stretch at the front of the back hip.",
+   "caution": "Keep the front knee over the ankle.",
+   "sources": [
+    "https://www.harvardhealth.org/exercise-and-fitness/the-best-stretching-routines-for-men",
+    "https://www.acefitness.org/resources/everyone/exercise-library/137/standing-lunge-stretch/",
+    "https://www.harvardhealth.org/blog/stretching-exercises-201104261595"
+   ],
+   "image": "gym/photos/library/standing-lunge-stretch.webp"
+  },
+  {
+   "id": "wall-calf-stretch",
+   "name": "Wall calf stretch",
+   "area": "calves",
+   "also": [],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Put your hands on a wall, step one leg back and keep both feet flat with toes forward. Bend the front knee and lean in, keeping the back leg straight and the heel on the floor.",
+   "caution": "Do not bounce.",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
+    "https://www.acefitness.org/resources/everyone/exercise-library/152/standing-dorsi-flexion-calf-stretch/",
+    "https://roh.nhs.uk/services-information/foot-and-ankle/calf-stretching",
+    "https://www.harvardhealth.org/healthy-aging-and-longevity/take-time-to-stretch",
+    "https://health.clevelandclinic.org/stretching"
+   ],
+   "image": "gym/photos/library/wall-calf-stretch.webp"
+  },
+  {
+   "id": "soleus-stretch",
+   "name": "Bent-knee calf stretch",
+   "area": "calves",
+   "also": [],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Stand as for the wall calf stretch, then bend the back knee towards the floor while keeping the heel down. Feel the stretch lower down, near the heel.",
+   "caution": "Do not bounce.",
+   "sources": [
+    "https://roh.nhs.uk/services-information/foot-and-ankle/calf-stretching"
+   ],
+   "image": "gym/photos/library/soleus-stretch.webp"
+  },
+  {
+   "id": "seated-ankle-pumps",
+   "name": "Seated ankle pumps",
+   "area": "calves",
+   "also": [],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 20,
+   "per_side": true,
+   "cue": "Sit upright holding the chair, straighten one leg with the foot off the floor. Point your toes away from you, then pull them back towards you.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/"
+   ],
+   "image": "gym/photos/library/seated-ankle-pumps.webp"
+  },
+  {
+   "id": "ankle-circles",
+   "name": "Ankle circles",
+   "area": "calves",
+   "also": [],
+   "position": "seated",
+   "equipment": "chair",
+   "level": "easy",
+   "seconds": 20,
+   "per_side": true,
+   "cue": "Sit with one leg straight and slowly draw small circles with the foot. Do half the time in each direction.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/stretching"
+   ],
+   "image": "gym/photos/library/ankle-circles.webp"
+  },
+  {
+   "id": "wrist-flexor-stretch",
+   "name": "Wrist flexor stretch",
+   "area": "wrists",
+   "also": [],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 20,
+   "per_side": true,
+   "cue": "Hold one arm out straight with the palm up and bend the wrist so the fingers point to the floor. Use the other hand to gently press the fingers back towards you.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/wrist-pain-exercises",
+    "https://health.clevelandclinic.org/worried-about-carpal-tunnel-try-these-3-stretches-video"
+   ],
+   "image": "gym/photos/library/wrist-flexor-stretch.webp"
+  },
+  {
+   "id": "wrist-extensor-stretch",
+   "name": "Wrist extensor stretch",
+   "area": "wrists",
+   "also": [],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 20,
+   "per_side": true,
+   "cue": "Hold one arm out straight with the palm down and bend the wrist down. Use the other hand to gently press on the back of the hand until you feel a pull on top of the forearm.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/wrist-pain-exercises",
+    "https://health.clevelandclinic.org/worried-about-carpal-tunnel-try-these-3-stretches-video"
+   ],
+   "image": "gym/photos/library/wrist-extensor-stretch.webp"
+  },
+  {
+   "id": "wrist-bends",
+   "name": "Wrist bends",
+   "area": "wrists",
+   "also": [],
+   "position": "seated",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Rest your forearms and slowly bend both wrists forwards and hold for 5 seconds, then bend them back and hold. Finish with slow side-to-side movements.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/wrist-pain-exercises"
+   ],
+   "image": "gym/photos/library/wrist-bends.webp"
+  },
+  {
+   "id": "tendon-glides",
+   "name": "Tendon glides",
+   "area": "wrists",
+   "also": [],
+   "position": "seated",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Start with your hand open like a high five, then bend the fingers at the middle and top joints into a hook. Hold for 5 seconds and open again.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/wrist-pain-exercises"
+   ],
+   "image": "gym/photos/library/tendon-glides.webp"
+  },
+  {
+   "id": "wall-palm-stretch",
+   "name": "Wall palm stretch",
+   "area": "wrists",
+   "also": [
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "wall",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": true,
+   "cue": "Place your palm flat on a wall with the fingers pointing down and the elbow straight. Feel a pull along the palm side of the forearm.",
+   "caution": "",
+   "sources": [
+    "https://health.clevelandclinic.org/worried-about-carpal-tunnel-try-these-3-stretches-video"
+   ],
+   "image": "gym/photos/library/wall-palm-stretch.webp"
+  },
+  {
+   "id": "worlds-greatest-stretch",
+   "name": "World's greatest stretch",
+   "area": "full-body",
+   "also": [
+    "hips",
+    "upper-back",
+    "hamstrings"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "medium",
+   "seconds": 45,
+   "per_side": true,
+   "cue": "Step into a long lunge with both hands on the floor and drop the inside elbow towards the front foot. Then turn your chest open and reach that arm to the ceiling, and repeat slowly with your breath.",
+   "caution": "Put the back knee down to make it easier.",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/140/lunge-with-elbow-instep/",
+    "https://health.clevelandclinic.org/hip-opening-stretches"
+   ],
+   "image": "gym/photos/library/worlds-greatest-stretch.webp"
+  },
+  {
+   "id": "downward-dog",
+   "name": "Downward dog",
+   "area": "full-body",
+   "also": [
+    "hamstrings",
+    "calves",
+    "shoulders"
+   ],
+   "position": "floor",
+   "equipment": "none",
+   "level": "medium",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "From all fours or a high plank, push your hips up and back into an upside-down V. Keep a long back and let your heels move towards the floor; bend the knees if you need to.",
+   "caution": "Use a chair seat for your hands to make it easier.",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/18/downward-facing-dog/",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/downward-dog.webp"
+  },
+  {
+   "id": "inchworm",
+   "name": "Inchworm",
+   "area": "full-body",
+   "also": [
+    "hamstrings",
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "medium",
+   "seconds": 45,
+   "per_side": false,
+   "cue": "Hinge forward and put your hands on the floor, then walk them out to a plank. Walk your feet in towards your hands and roll up slowly to stand.",
+   "caution": "Bend your knees as much as you need to reach the floor.",
+   "sources": [
+    "https://www.acefitness.org/resources/everyone/exercise-library/254/inchworms/"
+   ],
+   "image": "gym/photos/library/inchworm.webp"
+  },
+  {
+   "id": "squat-to-stand",
+   "name": "Squat to stand",
+   "area": "full-body",
+   "also": [
+    "hips",
+    "hamstrings",
+    "calves"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "medium",
+   "seconds": 40,
+   "per_side": false,
+   "cue": "Stand with feet hip-width apart, fold forward and hold your ankles or toes, then sink into a squat with your elbows inside your knees. Hold for 3 seconds, then straighten the legs and stand.",
+   "caution": "Hold a chair if your balance is unsure.",
+   "sources": [
+    "https://health.clevelandclinic.org/hip-opening-stretches"
+   ],
+   "image": "gym/photos/library/squat-to-stand.webp"
+  },
+  {
+   "id": "standing-side-bend",
+   "name": "Standing side bend",
+   "area": "full-body",
+   "also": [
+    "lower-back",
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 30,
+   "per_side": false,
+   "cue": "Stand with feet hip-width apart and arms overhead, then lean your upper body to one side while keeping your hips straight. Hold for 3 to 5 seconds and change sides.",
+   "caution": "",
+   "sources": [
+    "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
+    "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain",
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/standing-side-bend.webp"
+  },
+  {
+   "id": "overhead-reach",
+   "name": "Overhead reach",
+   "area": "full-body",
+   "also": [
+    "shoulders"
+   ],
+   "position": "standing",
+   "equipment": "none",
+   "level": "easy",
+   "seconds": 20,
+   "per_side": false,
+   "cue": "Stand tall and breathe in as you reach both arms up in line with your ears, drawing your shoulders down. Breathe out as you lower your arms.",
+   "caution": "",
+   "sources": [
+    "https://my.clevelandclinic.org/-/scassets/files/org/wellness/pamphlets/stretching-on-the-go.pdf?la=en"
+   ],
+   "image": "gym/photos/library/overhead-reach.webp"
+  }
+ ],
+ "routines": [
+  {
+   "id": "morning-wake-up",
+   "name": "Morning wake-up",
+   "blurb": "Gentle full-body flow to wake up stiff joints after sleep.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "overhead-reach",
+    "cat-cow",
+    "worlds-greatest-stretch",
+    "standing-side-bend",
+    "neck-rotation",
+    "shoulder-rolls",
+    "hip-circles",
+    "squat-to-stand",
+    "wall-calf-stretch"
+   ]
+  },
+  {
+   "id": "desk-break",
+   "name": "Desk break",
+   "blurb": "Chair-based reset you can do in work clothes without leaving the desk.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "shoulder-rolls",
+    "chin-tuck",
+    "neck-side-tilt",
+    "seated-twist",
+    "seated-chest-stretch",
+    "seated-figure-four",
+    "seated-hamstring-stretch",
+    "wrist-flexor-stretch",
+    "wrist-extensor-stretch",
+    "seated-ankle-pumps"
+   ]
+  },
+  {
+   "id": "lower-back-reset",
+   "name": "Lower back reset",
+   "blurb": "Floor sequence of gentle spinal movements, hip openers and holds for a stiff lower back.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "pelvic-tilt",
+    "knee-to-chest",
+    "knee-rolls",
+    "posture-glute-bridge",
+    "cat-cow",
+    "childs-pose",
+    "sphinx",
+    "figure-four-lying",
+    "kneeling-hip-flexor-stretch"
+   ]
+  },
+  {
+   "id": "hips-and-hamstrings",
+   "name": "Hips and hamstrings",
+   "blurb": "Opens the front, back and sides of the hips that tighten with long sitting.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "hip-circles",
+    "kneeling-hip-flexor-stretch",
+    "figure-four-lying",
+    "hip-90-90",
+    "butterfly",
+    "lying-hamstring-stretch",
+    "standing-hamstring-hinge",
+    "standing-forward-bend",
+    "worlds-greatest-stretch",
+    "downward-dog"
+   ]
+  },
+  {
+   "id": "neck-and-shoulders",
+   "name": "Neck and shoulders",
+   "blurb": "Eases screen-time neck and shoulder tension and opens the chest.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "neck-rotation",
+    "neck-side-tilt",
+    "chin-tuck",
+    "upper-trap-stretch",
+    "levator-scapulae-stretch",
+    "shoulder-rolls",
+    "cross-body-shoulder-stretch",
+    "overhead-triceps-stretch",
+    "doorway-chest-stretch",
+    "wall-angels",
+    "thread-the-needle"
+   ]
+  },
+  {
+   "id": "bedtime-wind-down",
+   "name": "Bedtime wind-down",
+   "blurb": "Slow floor stretches paced by the breath to settle before sleep.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "childs-pose",
+    "cat-cow",
+    "thread-the-needle",
+    "knee-rolls",
+    "knee-to-chest",
+    "figure-four-lying",
+    "butterfly",
+    "lying-hamstring-stretch",
+    "side-lying-quad-stretch"
+   ]
+  },
+  {
+   "id": "full-body-10",
+   "name": "Full body 10",
+   "blurb": "One stretch for each main area in about ten minutes.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "neck-side-tilt",
+    "shoulder-rolls",
+    "doorway-chest-stretch",
+    "cat-cow",
+    "worlds-greatest-stretch",
+    "kneeling-hip-flexor-stretch",
+    "figure-four-lying",
+    "lying-hamstring-stretch",
+    "wall-calf-stretch",
+    "downward-dog",
+    "childs-pose"
+   ]
+  },
+  {
+   "id": "typing-reset",
+   "name": "Typing reset",
+   "blurb": "Wrists, forearms, shoulders and upper back after a long keyboard session.",
+   "rest_seconds": 5,
+   "exercise_ids": [
+    "wrist-bends",
+    "tendon-glides",
+    "wrist-flexor-stretch",
+    "wrist-extensor-stretch",
+    "wall-palm-stretch",
+    "cross-body-shoulder-stretch",
+    "overhead-triceps-stretch",
+    "clasped-hands-chest-opener",
+    "thoracic-extension-chair",
+    "side-lying-rotation"
+   ]
+  }
+ ]
+}

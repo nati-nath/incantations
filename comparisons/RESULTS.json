@@ -1,0 +1,308 @@
+{
+ "run_at": "2026-12-26T12:30:11",
+ "url": "http://localhost:8931/",
+ "passed": 60,
+ "total": 60,
+ "checks": [
+  {
+   "check": "opens on Today, not the last tab (app.tab.v1 was \"gym\")",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "incantation shows a line",
+   "pass": true,
+   "detail": "It's not about getting what you want. It's about experiencin"
+  },
+  {
+   "check": "incantation votes kept (3 loved, 2 removed)",
+   "pass": true,
+   "detail": "3 loved  \u00b7  2 removed  \u00b7  101 in rotation"
+  },
+  {
+   "check": "Today streak counts the v1 tai chi days up to yesterday",
+   "pass": true,
+   "detail": "5 days"
+  },
+  {
+   "check": "Today's routine is the v1 routine choice (posture)",
+   "pass": true,
+   "detail": "Posture"
+  },
+  {
+   "check": "history kept: tai-chi December sessions and minutes",
+   "pass": true,
+   "detail": "expected 15 / 225.0, app shows 15 / 225"
+  },
+  {
+   "check": "history kept: posture December sessions and minutes",
+   "pass": true,
+   "detail": "expected 5 / 45.0, app shows 5 / 45"
+  },
+  {
+   "check": "history kept: breathing December sessions and minutes",
+   "pass": true,
+   "detail": "expected 16 / 48.0, app shows 16 / 48"
+  },
+  {
+   "check": "history kept: tai chi November",
+   "pass": true,
+   "detail": "expected 18/270.0, app 18/270"
+  },
+  {
+   "check": "breathing pad keeps the v1 seconds (4-7-8)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "browse by area: Lower back opens its moves, with shorter 5 and 10 min options",
+   "pass": true,
+   "detail": "17 moves, ['5 min \u00b7 5 moves']"
+  },
+  {
+   "check": "browse by area: Tai chi lists the 15 v1 tai chi moves",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exercise tab lists every move (53 library + 15 tai chi + 9 posture)",
+   "pass": true,
+   "detail": "77"
+  },
+  {
+   "check": "search \"hamstring\" finds the hamstring moves",
+   "pass": true,
+   "detail": "['Table lat stretch', 'Lying hamstring stretch', 'Seated hamstring stretch', 'Standing hamstring hinge', 'Standing forward bend', \"World's greatest stretch\"]"
+  },
+  {
+   "check": "quick pick \"No floor\" hides every floor move",
+   "pass": true,
+   "detail": "55 shown"
+  },
+  {
+   "check": "detail sheet shows cue and source",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "+ My routine adds the move",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Start from the exercise tab plays that one move",
+   "pass": true,
+   "detail": "1 of 1"
+  },
+  {
+   "check": "player opens on move 1 with done / to go / total",
+   "pass": true,
+   "detail": "9 moves"
+  },
+  {
+   "check": "pose picture is the largest thing on the player screen (Spring: about 23 % of the screen)",
+   "pass": true,
+   "detail": "39% of the screen"
+  },
+  {
+   "check": "timer counts down once a second",
+   "pass": true,
+   "detail": "0:44"
+  },
+  {
+   "check": "3-2-1 warning beeps at 3, 2 and 1 seconds left",
+   "pass": true,
+   "detail": "warnings at [42, 43, 44] s, move is 45 s"
+  },
+  {
+   "check": "long high beep at the change",
+   "pass": true,
+   "detail": "change beep at [45.0] s"
+  },
+  {
+   "check": "get-ready phase after the move, \"Next in\" countdown",
+   "pass": true,
+   "detail": "5"
+  },
+  {
+   "check": "get-ready shows what is coming and Start now",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "next move starts by itself after 5 s",
+   "pass": true,
+   "detail": "2 of 9"
+  },
+  {
+   "check": "counts after one move: 1 done, n-1 to go",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pause stops the countdown",
+   "pass": true,
+   "detail": "0:29 -> 0:29"
+  },
+  {
+   "check": "the list shows every move, the done ones struck through",
+   "pass": true,
+   "detail": "9 rows"
+  },
+  {
+   "check": "two-sided move starts on the left side",
+   "pass": true,
+   "detail": "Left side \u00b7 switch at halfway"
+  },
+  {
+   "check": "switch-sides chime at halfway, then a 5 s switch pause",
+   "pass": true,
+   "detail": "switch chime at [29.8, 29.8] s, hold 30 s"
+  },
+  {
+   "check": "right side after the switch pause",
+   "pass": true,
+   "detail": "Right side"
+  },
+  {
+   "check": "Back after 3 s restarts the same move from its left side",
+   "pass": true,
+   "detail": "2 of 9 -> 2 of 9"
+  },
+  {
+   "check": "Back again at once goes to the move before",
+   "pass": true,
+   "detail": "2 of 9 -> 1 of 9"
+  },
+  {
+   "check": "closing a part-done routine does not log it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "whole routine runs by itself to the finish screen",
+   "pass": true,
+   "detail": "planned 520 s, took 521.001 s"
+  },
+  {
+   "check": "routine length matches the plan to within 2 s",
+   "pass": true,
+   "detail": "planned 520 s, took 521.001 s"
+  },
+  {
+   "check": "finished routine is in the history (stretching, today)",
+   "pass": true,
+   "detail": "{'sessions': 1, 'minutes': 8.7}"
+  },
+  {
+   "check": "Today card says done today",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "breathing pad logs 40 s of practice",
+   "pass": true,
+   "detail": "{'sessions': 1, 'minutes': 0.7}"
+  },
+  {
+   "check": "no page errors in session 1",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "reopen: opens on Today",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "reopen: today's routine remembers Lower back reset",
+   "pass": true,
+   "detail": "Lower back reset"
+  },
+  {
+   "check": "reopen: history kept (stretching today = 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "different input: Posture runs to the end (10 s rests)",
+   "pass": true,
+   "detail": "planned 660 s, took 660.001 s"
+  },
+  {
+   "check": "Posture logs to the Posture calendar as in v1 (11 min)",
+   "pass": true,
+   "detail": "{'sessions': 1, 'minutes': 11}"
+  },
+  {
+   "check": "first input again on the same build: same length",
+   "pass": true,
+   "detail": "planned 520 s, took 521.001 s"
+  },
+  {
+   "check": "first input again: stretching today = 2 sessions",
+   "pass": true,
+   "detail": "{'sessions': 2, 'minutes': 17.4}"
+  },
+  {
+   "check": "music on: plays while the move runs, stops on pause",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "music setting is remembered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "leaving the app pauses the routine; it waits for Resume",
+   "pass": true,
+   "detail": "0:17"
+  },
+  {
+   "check": "after wiping storage the history is empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "restore from backup text gives back the same history",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "restoring twice does not double anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "restoring an older backup keeps the newer sessions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "votes restored",
+   "pass": true,
+   "detail": "3 loved  \u00b7  2 removed  \u00b7  101 in rotation"
+  },
+  {
+   "check": "offline: the app still opens from its cache",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no page errors in session 2",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "older phone: pooled gym history is split, nothing lost",
+   "pass": true,
+   "detail": "21 tai chi + 8 posture from 29 pooled"
+  },
+  {
+   "check": "no page errors on the older phone",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}
