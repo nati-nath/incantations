@@ -283,15 +283,28 @@ add_ex('thread-the-needle', [
     all_fours(hands={'l': (0.33, 0.40), 'r': (0.31, 0.955)}, tilt=-10),
     all_fours(neck=(0.36, 0.86), hands={'l': (0.64, 0.93), 'r': (0.31, 0.955)}, tilt=-15),
 ], move=1.5, hold=1.0)
-# Seen from above, head on the left: the front of the body faces down the picture.
-# In the second pose the top arm has opened right over to the floor behind and the face turns up.
-_sl_a = dict(head=(0.12, 0.50), neck=(0.22, 0.50), mid=(0.37, 0.505), pelvis=(0.52, 0.51), l_shoulder=(0.22, 0.50), r_shoulder=(0.23, 0.50),
-             l_hand=(0.30, 0.735), r_hand=(0.31, 0.745), l_knee=(0.46, 0.70), r_knee=(0.47, 0.71), l_foot=(0.67, 0.76), r_foot=(0.68, 0.77),
-             face_cam=(0.0, 0.0))
-_sl_a = finish(_sl_a, None, None, None, None)
-_sl_b = finish(with_(_sl_a, l_hand=(0.26, 0.255), face_cam=(1.0, 0.0)), None, None, None, None)
-add_ex('side-lying-rotation', [_sl_a, _sl_b], move=1.6, hold=1.0, ground=False,
-       props=[(0.0, 0.22, 1.0, 0.82, 'mat'), (0.03, 0.43, 0.19, 0.58, 'pillow')])
+# Seen from above and in front of her: she lies on her left side on a mat, head on a pillow, the
+# body along the picture with her chest and face towards you, top shoulder above the bottom one.
+# Knees are drawn up in front and stacked, both arms rest in front of the chest. The top arm
+# sweeps up over the chest to the ceiling and on to the floor behind her (up the picture), and her
+# eyes follow it. Adult lengths, so drawn as written.
+def _ob(top_hand, top_elbow, look):
+    p = dict(head=(0.214, 0.57), neck=(0.314, 0.57), mid=(0.467, 0.575), pelvis=(0.62, 0.58),
+             l_shoulder=(0.314, 0.658), r_shoulder=(0.314, 0.482),
+             l_hand=(0.33, 0.85), r_hand=top_hand,
+             l_knee=(0.797, 0.712), r_knee=(0.80, 0.685), l_foot=(0.949, 0.623), r_foot=(0.955, 0.595),
+             nose=(0.214, 0.57 - 0.03 * look))
+    return finish(p, None, {'l': (0.32, 0.755), 'r': top_elbow}, None,
+                  {'l': (0.975, 0.61), 'r': (0.98, 0.582)})
+
+
+add_ex('side-lying-rotation', [
+    _ob((0.345, 0.835), (0.33, 0.66), 0.0),          # top arm resting on the bottom one, in front
+    _ob((0.50, 0.46), (0.41, 0.47), 0.4),            # sweeping up over the chest
+    _ob((0.32, 0.25), (0.318, 0.36), 0.9),           # pointing at the ceiling
+    _ob((0.20, 0.33), (0.255, 0.40), 1.0),           # down to the floor behind her
+], move=0.9, hold=0.7, ground=False, free=True,
+   props=[(0.0, 0.36, 1.0, 0.93, 'mat'), (0.07, 0.47, 0.23, 0.70, 'pillow')])
 _te_a = seat_s(elbows={'l': (0.50, 0.30), 'r': (0.51, 0.31)}, hands={'l': (0.64, 0.30), 'r': (0.65, 0.30)})
 _te_b = seat_s(trunk=-72, tilt=22, curve=-14)
 _te_b = finish(_te_b, {'l': add(_te_b['head'], (0.06, 0.0)), 'r': add(_te_b['head'], (0.065, 0.0))},
@@ -305,14 +318,17 @@ add_ex('supported-cat-cow', [
 # CHEST
 add_ex('seated-chest-stretch', [seat_s(px=0.56), seat_s(px=0.56, trunk=-92, curve=-12, tilt=8, arms=(20, 24), alen=(188, 188))],
        move=1.2, hold=1.0, props=chair_side(0.62))
-# Seen from the side: the door frame is the thin upright, the forearms rest up its face with the
-# elbows at shoulder height, and the body leans forward through the doorway.
-_dw = lambda p: finish(p, {'l': (0.45, 0.19), 'r': (0.46, 0.19)}, {'l': (0.45, 0.315), 'r': (0.46, 0.315)}, None, None)
+# From the front, standing in a doorway: two jambs and a lintel. Upper arms out level with the
+# shoulders, elbows bent to a right angle, forearms flat up the jambs. She steps one foot through
+# and leans in, so the chest opens and the head lifts a little. Adult lengths, so drawn as written.
+_dw_h = {'l': (0.255, 0.20), 'r': (0.745, 0.20)}
+_dw_e = {'l': (0.255, 0.325), 'r': (0.745, 0.325)}
 add_ex('doorway-chest-stretch', [
-    _dw(side((0.52, 0.57), tl=A_TRUNK, nl=A_NECK)),
-    _dw(side((0.42, 0.575), trunk=-102, tilt=4, tl=A_TRUNK, nl=A_NECK, knees={'l': (0.33, 0.76), 'r': (0.50, 0.77)},
-             feet={'l': (0.32, 0.955), 'r': (0.56, 0.955)})),
-], move=1.3, hold=1.0, props=[(0.405, 0.0, 0.43, 0.97, 'post')])
+    front((0.5, 0.57), hands=_dw_h, elbows=_dw_e, tl=A_TRUNK, nl=A_NECK),
+    front((0.5, 0.585), hands=_dw_h, elbows=_dw_e, tl=A_TRUNK, nl=A_NECK, tilt=0, sw=70,
+          knees={'l': (0.44, 0.80), 'r': (0.57, 0.78)}, feet={'l': (0.41, 0.975), 'r': (0.59, 0.951)}),
+], move=1.3, hold=1.0, props=[(0.265, 0.075, 0.735, 0.97, 'opening'), (0.215, 0.03, 0.265, 0.97, 'wood'),
+                               (0.735, 0.03, 0.785, 0.97, 'wood'), (0.215, 0.03, 0.785, 0.075, 'wood')])
 # Facing you, the wall on the right seen edge on: palm flat on it just below shoulder height with
 # the fingers up and the arm straight, then the body and head turn away from the wall.
 _wc_h = {'r': (0.905, 0.33)}
@@ -354,21 +370,30 @@ add_ex('sphinx', [
 ], move=1.4, hold=1.0)
 
 # HIPS
+# Side-on and a little above, lying on her back, head on the left. The far (right) knee is bent up
+# with the foot flat. The near (left) ankle rests on that knee and the near knee falls out towards
+# you (lower and nearer in the picture), so the near shin runs up from it to the far knee: a 4. Then both hands reach
+# behind the far thigh and draw the legs in, the far foot lifting off the floor.
 add_ex('figure-four-lying', [
-    lying(knees=((0.64, 0.745), (0.72, 0.78)), feet=((0.715, 0.775), (0.80, 0.955))),
-    lying(knees=((0.60, 0.73), (0.48, 0.73)), feet=((0.50, 0.735), (0.69, 0.71)), hands=((0.52, 0.80), (0.53, 0.80))),
+    lying(knees=((0.76, 0.905), (0.719, 0.775)), feet=((0.70, 0.765), (0.73, 0.955))),
+    lying(knees=((0.66, 0.84), (0.506, 0.722)), feet=((0.52, 0.73), (0.71, 0.775)), hands=((0.53, 0.80), (0.54, 0.80))),
 ], move=1.5, hold=1.0)
 add_ex('seated-figure-four', [
     seat_s(knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.46, 0.70), 'r': (0.48, 0.72)}),
     seat_s(trunk=-128, tilt=-10, knees={'l': (0.40, 0.70)}, feet={'l': (0.38, 0.76)}, hands={'l': (0.37, 0.745), 'r': (0.38, 0.755)}),
 ], move=1.5, hold=1.0, props=chair_side(0.62))
-_9a = front((0.5, 0.90), arms=(100, 80), alen=(160, 160), knees={'l': (0.30, 0.93), 'r': (0.70, 0.93)}, feet={'l': (0.24, 0.80), 'r': (0.50, 0.955)})
-_9b = front((0.5, 0.90), trunk=-80, tilt=20, arms=(70, 60), alen=(160, 160), knees={'l': (0.30, 0.93), 'r': (0.70, 0.93)},
-            feet={'l': (0.24, 0.80), 'r': (0.50, 0.955)})
-_9b['neck'] = (0.55, 0.64); _9b['head'] = (0.57, 0.55); _9b['mid'] = mid(_9b['neck'], _9b['pelvis'])
-_9b['l_shoulder'], _9b['r_shoulder'] = (0.46, 0.66), (0.64, 0.66)
-_9b = finish(_9b, {'l': (0.52, 0.90), 'r': (0.66, 0.90)}, None, None, None)
-add_ex('hip-90-90', [_9a, _9b], move=1.5, hold=1.0)
+# From the front and a little above, sitting on a mat: the right (front) thigh comes forward and
+# the shin lies across in front of her; the left (back) thigh goes out to the side and the shin
+# points back. Both knees are at a right angle. She sits tall, then hinges forward over the front
+# shin with a flat back, hands down in front. Adult lengths, so drawn as written.
+_9legs = dict(r_knee=(0.565, 0.79), r_foot=(0.35, 0.80), l_knee=(0.215, 0.665), l_foot=(0.21, 0.595))
+_9a = finish(dict(head=(0.5, 0.315), neck=(0.5, 0.40), mid=(0.5, 0.53), pelvis=(0.5, 0.665),
+                  l_shoulder=(0.40, 0.41), r_shoulder=(0.60, 0.41), **_9legs),
+             {'l': (0.33, 0.665), 'r': (0.585, 0.775)}, None, None, {'l': (0.175, 0.60), 'r': (0.32, 0.81)})
+_9b = finish(dict(head=(0.5, 0.45), neck=(0.5, 0.52), mid=(0.5, 0.59), pelvis=(0.5, 0.665),
+                  l_shoulder=(0.40, 0.53), r_shoulder=(0.60, 0.53), **_9legs),
+             {'l': (0.43, 0.86), 'r': (0.57, 0.86)}, None, None, {'l': (0.175, 0.60), 'r': (0.32, 0.81)})
+add_ex('hip-90-90', [_9a, _9b], move=1.5, hold=1.0, ground=False, props=[(0.04, 0.44, 0.96, 0.95, 'floor')])
 add_ex('butterfly', [
     front((0.5, 0.88), hands={'l': (0.47, 0.92), 'r': (0.53, 0.92)}, knees={'l': (0.32, 0.80), 'r': (0.68, 0.80)}, feet={'l': (0.48, 0.94), 'r': (0.52, 0.94)}),
     front((0.5, 0.88), hands={'l': (0.47, 0.92), 'r': (0.53, 0.92)}, knees={'l': (0.24, 0.90), 'r': (0.76, 0.90)}, feet={'l': (0.48, 0.94), 'r': (0.52, 0.94)}),
@@ -397,11 +422,16 @@ add_ex('seated-hamstring-stretch', [
     seat_s(px=0.66, trunk=-140, tilt=-10, thighs=(157, 182), shins=(157, 92), hands={'l': (0.40, 0.84), 'r': (0.41, 0.845)},
            toes={'l': (0.20, 0.885)}, tl=A_TRUNK, nl=A_NECK),
 ], move=1.5, hold=1.0, props=chair_side(0.76))
-_hh = {'l': (0.255, 0.555), 'r': (0.265, 0.555)}
+# Already at arm's length from the chair with the hands on its back: the feet stay put, the hips push
+# back and the body hinges from part way down to a flat back, arms straight throughout.
+_hh = {'l': (0.252, 0.574), 'r': (0.262, 0.574)}
+_hh_feet = {'l': (0.78, 0.955), 'r': (0.79, 0.955)}
 add_ex('standing-hamstring-hinge', [
-    side((0.50, 0.565), trunk=-112, tilt=0, hands=_hh, tl=A_TRUNK, nl=A_NECK),
-    side((0.83, 0.565), trunk=-170, tilt=-6, hands=_hh, tl=A_TRUNK, nl=A_NECK),
-], move=1.8, hold=1.0, props=[(0.03, 0.78, 0.27, 0.805), (0.25, 0.575, 0.27, 0.78), (0.04, 0.805, 0.055, 0.97), (0.245, 0.805, 0.26, 0.97)])
+    side((0.72, 0.567), trunk=-137, tilt=0, hands=_hh, tl=A_TRUNK, nl=A_NECK,
+         knees={'l': (0.745, 0.76), 'r': (0.755, 0.76)}, feet=_hh_feet),
+    side((0.88, 0.574), trunk=-180, tilt=-4, hands=_hh, tl=A_TRUNK, nl=A_NECK,
+         knees={'l': (0.835, 0.765), 'r': (0.845, 0.765)}, feet=_hh_feet),
+], move=1.8, hold=1.0, props=[(0.03, 0.80, 0.27, 0.825), (0.25, 0.594, 0.27, 0.80), (0.04, 0.825, 0.055, 0.97), (0.245, 0.825, 0.26, 0.97)])
 add_ex('standing-forward-bend', [
     side((0.53, 0.565), arms=(92, 90), hands={'r': (0.48, 0.49)}, tl=A_TRUNK, nl=A_NECK),
     side((0.55, 0.575), trunk=-195, tilt=-30, curve=14, arms=(92, 90), hands={'r': (0.48, 0.49)}, tl=A_TRUNK, nl=A_NECK,

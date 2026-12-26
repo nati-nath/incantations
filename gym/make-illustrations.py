@@ -176,13 +176,6 @@ def arm_circles(direction):
         return pose(l_hand=(sl[0] + dx / W, sl[1] + dy / H), r_hand=(sr[0] - dx / W, sr[1] + dy / H))
     return at
 
-# deep knee bend, arms hanging straight for balance, feet wide
-SQUAT = shift(pose(
-    pelvis=(0.5, 0.68),
-    l_hand=(0.40, 0.50), r_hand=(0.60, 0.50),
-    l_knee=(0.38, 0.80), l_foot=(0.34, 0.96), r_knee=(0.62, 0.80), r_foot=(0.66, 0.96),
-), 0.10, UPPER)
-SQUAT_TOP = pose(l_foot=(0.34, 0.96), r_foot=(0.66, 0.96), l_knee=(0.39, 0.77), r_knee=(0.61, 0.77))
 # arms crossed over the chest, then flung loosely open
 DEAD_ARMS_IN = pose(l_hand=(0.58, 0.26), r_hand=(0.42, 0.28))
 DEAD_ARMS_OUT = pose(l_hand=(0.16, 0.42), r_hand=(0.84, 0.42))
@@ -246,6 +239,15 @@ BALLET_MID = shift(pose(
     l_hand=(0.12, 0.24), r_hand=(0.88, 0.24),
     l_knee=(0.33, 0.78), l_foot=(0.24, 0.96), r_knee=(0.67, 0.78), r_foot=(0.76, 0.96),
 ), 0.04, UPPER)
+
+# squats, drawn side-on (facing left) because from the front a squat only looks like bent knees:
+# standing tall, then the hips sit back and down as if onto a chair, the knees bend over the toes,
+# the chest stays up and both arms come forward to shoulder height for balance. These joints use the
+# adult lengths that make-people.py draws with, so they are drawn exactly as written.
+SQUAT_TOP = side((0.505, 0.228), (0.52, 0.312), (0.52, 0.57), ((0.515, 0.585), (0.525, 0.585)),
+                 ((0.515, 0.78), (0.525, 0.78)), ((0.50, 0.955), (0.51, 0.955)))
+SQUAT = side((0.445, 0.521), (0.487, 0.597), (0.64, 0.82), ((0.165, 0.60), (0.175, 0.61)),
+             ((0.40, 0.80), (0.41, 0.80)), ((0.50, 0.955), (0.51, 0.955)))
 
 TAI_CHI = {
     '01-lymphatic-hops': dict(keys=[HOP_LAND, HOP_AIR], move=0.25, hold=0.05),

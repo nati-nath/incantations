@@ -150,7 +150,15 @@ def draw_head(pen, c, up, face, who, front_view, turn=0.0):
     if who['style'] == 'bun':
         pen.circle(addv(c, addv(mul(up, r * 0.78), mul(back, 0 if front_view else r * 0.55))), r * 0.42, hair)
     if who['style'] == 'pony' and not front_view:
-        pen.limb(addv(c, addv(mul(back, r * 0.8), mul(up, r * 0.2))), addv(c, addv(mul(back, r * 1.25), mul(up, -r * 0.6))), r * 0.3, r * 0.2, hair)
+        if up[1] > 0.3:
+            pass                       # head hanging down: the tail falls behind the head, out of sight
+        elif abs(up[0]) > 0.75:        # head lying on the floor: the tail lies out past the crown
+            root = addv(c, addv(mul(up, r * 0.75), mul(back, r * 0.35)))
+            pen.limb(root, addv(root, mul(up, r * 0.6)), r * 0.28, r * 0.2, hair)
+        else:                          # upright or tipped: back off the head, then hanging down
+            root = addv(c, addv(mul(back, r * 0.8), mul(up, r * 0.2)))
+            fall = unit(addv(mul(back, 0.55), (0, 1)), (0, 1))
+            pen.limb(root, addv(root, mul(fall, r * 0.85)), r * 0.3, r * 0.2, hair)
     if who['style'] == 'bob' or (who['style'] == 'pony' and front_view):
         pen.ellipse(addv(c, mul(up, -r * 0.15)), r * 1.12, r * 1.05, hair) if front_view else \
             pen.circle(addv(c, addv(mul(back, r * 0.25), mul(up, -r * 0.1))), r * 1.02, hair)
@@ -281,18 +289,23 @@ def draw_person(pen, pose, who, face_up=False, band=False):
         leg('r', far); arm('r', far)
         neck_(); torso()
         leg('l')
+        low_head = head[1] > neck[1] + 12 and not face_up    # head dropped below the shoulders (cat, folds)
+        if low_head:
+            arm('l')
         if pose.get('face_cam', (0, 0))[0] > 0.5:     # seen from above, the face turned up to look at you
             draw_head(pen, head, up_h, (0, 1), who, True, 0.0)
         else:
             draw_head(pen, head, up_h, face, who, False)
-        arm('l')
+        if not low_head:
+            arm('l')
     else:
         leg('l'); leg('r')
         neck_(); torso()
         turn = 0.0
         if 'nose' in pose:
             n = sub(P('nose'), head)
-            turn = max(-1, min(1, n[0] / 27))
+            across = (-up_h[1], up_h[0])
+            turn = max(-1, min(1, (n[0] * across[0] + n[1] * across[1]) / 27))
         draw_head(pen, head, up_h, (0, 1), who, True, turn)
         arm('l'); arm('r')
     if band:
@@ -309,6 +322,13 @@ def draw_props(pen, props, bg):
             pen.rect(x1, y1, x2, y2, shade(bg, 0.93), 22)
         elif kind == 'pillow':                     # a cushion under the head
             pen.rect(x1, y1, x2, y2, (250, 248, 244), 26)
+        elif kind == 'floor':                      # a mat seen from in front and above: narrower at the back
+            k = 0.12 * w
+            pen.poly([(x1 + k, y1), (x2 - k, y1), (x2, y2), (x1, y2)], shade(bg, 0.93))
+        elif kind == 'wood':                       # door frame, seen from the front
+            pen.rect(x1, y1, x2, y2, PROP, 4)
+        elif kind == 'opening':                    # the room seen through a doorway
+            pen.rect(x1, y1, x2, y2, shade(bg, 0.95), 2)
         elif kind == 'post':                       # a door frame seen from the side: a thin upright
             pen.rect(x1, y1, x2, y2, shade(bg, 0.82), 3)
         elif h > 0.8 * H and w > 0.3 * W:          # a wall behind the figure
@@ -410,7 +430,7 @@ def adult(pose, props=(), ground=True, free=False):
         out[s + '_shoulder'] = sh[s]
     up = unit(sub(neck, pel))
     body_face = (up[1], -up[0])
-    rects = [(x1 * W, y1 * H, x2 * W, y2 * H) for (x1, y1, x2, y2, *k) in props if k not in (['mat'], ['pillow'])]
+    rects = [(x1 * W, y1 * H, x2 * W, y2 * H) for (x1, y1, x2, y2, *k) in props if k not in (['mat'], ['pillow'], ['opening'], ['floor'])]
     floor_y = 0.955 * H
     for s in 'lr':
         s0, h0 = P[s + '_shoulder'], P[s + '_hand']

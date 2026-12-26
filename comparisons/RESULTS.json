@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-26T16:32:04",
+ "run_at": "2026-12-26T16:41:09",
  "url": "http://localhost:8931/",
  "passed": 62,
  "total": 62,
@@ -167,7 +167,7 @@
   {
    "check": "switch-sides chime at halfway, then a 5 s switch pause",
    "pass": true,
-   "detail": "switch chime at [29.9, 29.9] s, hold 30 s"
+   "detail": "switch chime at [29.8, 29.8] s, hold 30 s"
   },
   {
    "check": "right side after the switch pause",
@@ -247,7 +247,7 @@
   {
    "check": "first input again on the same build: same length",
    "pass": true,
-   "detail": "planned 520 s, took 521.001 s"
+   "detail": "planned 520 s, took 521.002 s"
   },
   {
    "check": "first input again: stretching today = 2 sessions",
